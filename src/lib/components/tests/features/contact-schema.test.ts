@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import * as v from 'valibot';
-import { contactSchema, hireSchema } from '#lib/data/contact/schema';
+import { contactSchema } from '#lib/data/contact/schema';
 
 // --- Mocks ---
 const mockFetch = vi.fn();
@@ -50,91 +50,6 @@ describe('contactSchema', () => {
     });
 });
 
-describe('hireSchema', () => {
-    const validHireData = {
-        name: 'Gabe',
-        email: 'gabe@example.com',
-        location: 'Los Angeles, CA',
-        project_type: 'website',
-        new_project: 'yes',
-        timeline: '1month',
-        budget: '2500-3500',
-        message: 'I need a website for my business.',
-    };
-
-    it('passes with valid data', () => {
-        const result = v.safeParse(hireSchema, validHireData);
-        expect(result.success).toBe(true);
-    });
-
-    it('passes with optional fields omitted', () => {
-        const result = v.safeParse(hireSchema, validHireData);
-        expect(result.success).toBe(true);
-        // site and company are optional, so omitting them is fine
-    });
-
-    it('passes with optional fields included', () => {
-        const result = v.safeParse(hireSchema, {
-            ...validHireData,
-            site: 'mybusiness.com',
-            company: 'Acme Corp',
-        });
-        expect(result.success).toBe(true);
-    });
-
-    it('fails when name is empty', () => {
-        const result = v.safeParse(hireSchema, {
-            ...validHireData,
-            name: '',
-        });
-        expect(result.success).toBe(false);
-    });
-
-    it('fails with invalid email', () => {
-        const result = v.safeParse(hireSchema, {
-            ...validHireData,
-            email: 'bad',
-        });
-        expect(result.success).toBe(false);
-    });
-
-    it('fails when location is empty', () => {
-        const result = v.safeParse(hireSchema, {
-            ...validHireData,
-            location: '',
-        });
-        expect(result.success).toBe(false);
-    });
-
-    it('fails when message is shorter than 10 chars', () => {
-        const result = v.safeParse(hireSchema, {
-            ...validHireData,
-            message: 'short',
-        });
-        expect(result.success).toBe(false);
-        if (!result.success) {
-            expect(result.issues[0].message).toBe(
-                'Please add a bit more detail',
-            );
-        }
-    });
-
-    it('fails when required select fields are empty', () => {
-        for (const field of [
-            'project_type',
-            'new_project',
-            'timeline',
-            'budget',
-        ]) {
-            const result = v.safeParse(hireSchema, {
-                ...validHireData,
-                [field]: '',
-            });
-            expect(result.success).toBe(false);
-        }
-    });
-});
-
 describe('fetch behavior', () => {
     beforeEach(() => {
         vi.clearAllMocks();
@@ -160,39 +75,6 @@ describe('fetch behavior', () => {
 
         expect(mockFetch).toHaveBeenCalledWith(
             'https://form.taxi/s/xeyymb58',
-            expect.objectContaining({
-                method: 'POST',
-                body: JSON.stringify(data),
-            }),
-        );
-        expect(res.ok).toBe(true);
-    });
-
-    it('submitHire sends POST to formspree with correct payload', async () => {
-        mockFetch.mockResolvedValueOnce({ ok: true });
-
-        const data = {
-            name: 'Gabe',
-            email: 'gabe@example.com',
-            location: 'Los Angeles, CA',
-            project_type: 'website',
-            new_project: 'yes',
-            timeline: '1month',
-            budget: '2500-3500',
-            message: 'I need a website for my business.',
-        };
-
-        const res = await fetch('https://formspree.io/f/xwpoqdno', {
-            method: 'POST',
-            headers: {
-                Accept: 'application/json',
-                'Content-Type': 'application/json',
-            },
-            body: JSON.stringify(data),
-        });
-
-        expect(mockFetch).toHaveBeenCalledWith(
-            'https://formspree.io/f/xwpoqdno',
             expect.objectContaining({
                 method: 'POST',
                 body: JSON.stringify(data),
