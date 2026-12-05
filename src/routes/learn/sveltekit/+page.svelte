@@ -1,0 +1,159 @@
+<script lang="ts">
+    import SEO from '#lib/data/SEO.svelte';
+    import Button from '#lib/components/layout/buttons/Button.svelte';
+    import Iframe from '#lib/components/learn/pages/Iframe.svelte';
+    import Learn from '#lib/components/learn/pages/Learn.svelte';
+    import Title from '#lib/components/layout/titles/Title.svelte';
+    import Details from '#lib/components/learn/pages/Details.svelte';
+
+    interface DetailsItem {
+        summary: string;
+        content: string;
+    }
+
+    interface Props {
+        data: {
+            svelteKitDetails: DetailsItem[];
+        };
+    }
+
+    let { data }: Props = $props();
+</script>
+
+<SEO
+    title="Sveltekit Framework"
+    description="Build rich user interfaces with Svelte/Sveltekit"
+    keywords="svelte, sveltekit, svelte how to, sveltekit how to"
+/>
+
+<section class="learn-svelte">
+    <div class="content">
+        <div class="title-band">
+            <Title
+                img="https://cdn.jsdelivr.net/gh/gabeatwell/portfolio-assets@assets-1/images/Svelte-Dark.svg"
+                width="min(75vw, 30svh, 20rem)"
+                ratio={1}
+                scaleX={1.75}
+                scaleY={2.4}
+                title="SvelteKit Framework"
+                viewTransitionName="sveltekit-logo"
+                viewTransitionClass="sveltekit-logo-transition"
+            />
+        </div>
+
+        <main class="svelte-details">
+            <div class="center-detail">
+                <Details items={data.svelteKitDetails} />
+            </div>
+
+            <Iframe
+                src="https://www.youtube-nocookie.com/embed/B2MhkPtBWs4"
+                title="YouTube video player"
+            />
+
+            <Learn
+                href="https://svelte.dev/tutorial/svelte/welcome-to-svelte"
+                title="svelte"
+            />
+
+            <div class="back-button">
+                <Button href="/learn" title="Back" />
+            </div>
+        </main>
+    </div>
+</section>
+
+<style>
+    :root {
+        --100: 100%;
+        interpolate-size: allow-keywords;
+    }
+
+    .learn-svelte {
+        & .title-band {
+            block-size: var(--learn-band);
+            display: grid;
+            place-items: center;
+        }
+
+        & .svelte-details {
+            position: relative;
+            z-index: 10;
+
+            & .center-detail {
+                max-inline-size: min(100ch, 90vw);
+                margin-inline: auto;
+                margin-top: calc(var(--learn-tuck) * -1);
+
+                :global(details) {
+                    position: relative;
+                    border: none;
+                    outline: none;
+                    -webkit-appearance: none;
+                    appearance: none;
+                    padding: 1rem;
+                    inline-size: min(100ch, 100%);
+
+                    &::details-content {
+                        opacity: 0;
+                        block-size: 0;
+                        overflow-y: clip;
+                        transition:
+                            content-visibility 1s allow-discrete,
+                            opacity 1s,
+                            block-size 1s;
+                    }
+
+                    &[open]::details-content {
+                        opacity: 1;
+                        block-size: auto;
+                    }
+                }
+
+                :global(summary) {
+                    color: var(--clr-blue-500);
+
+                    @media (width <= 768px) {
+                        color: var(--clr-blue-500);
+                    }
+                }
+
+                :global(.structure) {
+                    margin: 1rem 0;
+                }
+
+                :global(.image-container img) {
+                    border-radius: 0.5rem;
+                    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+                    width: 100%;
+                    height: auto;
+                    max-inline-size: 55%;
+                    display: block;
+                    margin-inline: auto;
+                }
+
+                :global(.image-container) {
+                    margin: 1rem 0;
+                    text-align: center;
+                }
+            }
+
+            & .back-button {
+                text-align: center;
+            }
+        }
+    }
+
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(100px);
+            visibility: hidden;
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+            visibility: visible;
+        }
+    }
+</style>

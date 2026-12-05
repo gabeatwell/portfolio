@@ -1,0 +1,98 @@
+<script lang="ts">
+    import { animateDoYouNeed } from '#lib/attachments/gsap/doYouNeed.js';
+
+    interface Props {
+        text: string;
+        span: string;
+    }
+
+    let { text, span }: Props = $props();
+
+    let dynamicAriaLabel = $derived(`${text} ${span}`);
+    let chars = $derived(span.split(''));
+    let subtitleElement = $state<HTMLElement | null>(null);
+    let charElements = $state<HTMLElement[]>([]);
+</script>
+
+<section
+    class="animated-text"
+    aria-label={dynamicAriaLabel}
+    {@attach animateDoYouNeed}
+>
+    <h2 class="sentence">
+        <span class="subtitle" bind:this={subtitleElement}>{text}</span>
+
+        <span class="bigWord">
+            {#each chars as char, i}
+                <span class="char" bind:this={charElements[i]}>{char}</span>
+            {/each}
+        </span>
+    </h2>
+</section>
+
+<style>
+    .animated-text {
+        padding-top: calc(var(--space-xxxl) * 2);
+        user-select: none;
+
+        @media (width <= 768px) {
+            margin-top: -15%;
+        }
+
+        .sentence {
+            font-family: var(--bronova);
+            font-size: clamp(1.25rem, 2.25vw, 10rem);
+            font-weight: 100;
+            text-align: center;
+            margin: 0;
+
+            @media (width <= 768px) {
+                margin-top: 7%;
+            }
+
+            .bigWord {
+                inline-size: 100%;
+                font-family: var(--ultra);
+                font-size: clamp(
+                    calc(var(--lg) - 0.35em),
+                    15vw + 0.05em,
+                    22.5rem
+                );
+                text-wrap: nowrap;
+                display: block;
+                letter-spacing: 1px;
+                line-height: 1.2;
+
+                @media (width <= 768px) {
+                    margin-top: 2%;
+                }
+
+                .char {
+                    display: inline-block;
+                    background-image: url('https://cdn.jsdelivr.net/gh/gabeatwell/portfolio-assets@assets-1/images/wavy-lines.webp');
+                    background-size: cover;
+                    background-position: center;
+                    background-attachment: fixed;
+                    background-clip: text;
+                    -webkit-background-clip: text;
+                    -webkit-text-fill-color: transparent;
+                    -webkit-text-stroke: 1px var(--clr-light-500-fade);
+                    color: transparent;
+                }
+            }
+
+            & .subtitle {
+                display: inline-block;
+                font-family: var(--bronova);
+                font-weight: 300;
+                color: var(--clr-light-500);
+            }
+        }
+    }
+
+    .sentence,
+    .bigWord {
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+</style>

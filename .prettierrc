@@ -1,0 +1,8 @@
+{
+    "plugins": ["prettier-plugin-svelte"],
+    "semi": true,
+    "singleQuote": true,
+    "tabWidth": 4,
+    "useTabs": false,
+    "proseWrap": "preserve"
+}

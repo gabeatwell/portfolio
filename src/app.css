@@ -1,0 +1,860 @@
+@layer root, reset, theming, base, typography, components, utilities;
+
+@font-face {
+    font-family: 'Courier Prime';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('/fonts/Courier-Prime.woff') format('woff');
+}
+
+@font-face {
+    font-family: 'Bronova';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('/fonts/Bronova-Regular.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Bronova Bold';
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url('/fonts/Bronova-bold.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Ultra';
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url('/fonts/Ultra-Regular.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Thunder';
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url('/fonts/Thunder-VF.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Podkova';
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url('/fonts/Podkova-VariableFont.woff2') format('woff2');
+}
+
+@layer root {
+    :root {
+        color-scheme: light dark;
+
+        /* fonts */
+        --mono: 'Courier Prime', monospace;
+        --bronova: 'Bronova', sans-serif;
+        --bronova-bold: 'Bronova Bold', sans-serif;
+        --ultra: 'Ultra', sans-serif;
+        --thunder: 'Thunder', sans-serif;
+        --serif: 'Podkova', serif;
+
+        /* type scale */
+        --base-size: 1.2rem;
+        --scale: 1.2;
+        --radius: 5px;
+        --xxxxl: calc(var(--xxxl) * var(--scale) * var(--scale));
+        --xxxl: calc(var(--xxl) * var(--scale) * var(--scale));
+        --xxl: calc(var(--xl) * var(--scale) * var(--scale));
+        --xl: calc(var(--h1) * var(--scale) * var(--scale));
+        --lg: calc(var(--h1) * var(--scale));
+        --h1: calc(var(--h2) * var(--scale));
+        --h2: calc(var(--h3) * var(--scale));
+        --h3: calc(var(--h4) * var(--scale));
+        --h4: calc(var(--h5) * var(--scale));
+        --h5: calc(var(--h6) * var(--scale));
+        --h6: var(--base-size);
+        --sm: calc(var(--base-size) / var(--scale));
+        --xs: calc(var(--sm) / var(--scale));
+        --xxs: calc(var(--xs) / var(--scale));
+        --xxxs: calc(var(--xxs) / var(--scale));
+
+        /* spacing scale */
+        --space-xxxs: calc(var(--base-size) * 0.125);
+        --space-xxs: calc(var(--base-size) * 0.25);
+        --space-xs: calc(var(--base-size) * 0.5);
+        --space-sm: calc(var(--base-size) * 0.75);
+        --space-md: var(--base-size);
+        --space-lg: calc(var(--base-size) * 1.5);
+        --space-xl: calc(var(--base-size) * 2);
+        --space-xxl: calc(var(--base-size) * 3);
+        --space-xxxl: calc(var(--base-size) * 4);
+
+        /* semantic spacing aliases */
+        --space-tight: var(--space-xs);
+        --space-normal: var(--space-md);
+        --space-relaxed: var(--space-lg);
+        --space-loose: var(--space-xl);
+
+        /* padding spacing */
+        --padding-button: var(--space-xs) var(--space-md);
+        --padding-button-lg: var(--space-sm) var(--space-lg);
+        --padding-card: var(--space-md);
+        --padding-card-lg: var(--space-lg);
+        --padding-input: var(--space-xs) var(--space-sm);
+        --padding-section: var(--space-xl) var(--space-md);
+        --padding-nav: var(--space-sm) var(--space-md);
+        --padding-modal: var(--space-lg);
+        --padding-popover: var(--sm) var(--sm) var(--sm) 0.25rem;
+
+        /* margin spacing */
+        --margin-xxs: var(--space-xxs);
+        --margin-xs: var(--space-xs);
+        --margin-sm: var(--space-sm);
+        --margin-md: var(--space-md);
+        --margin-lg: var(--space-lg);
+        --margin-xl: var(--space-xl);
+        --margin-section: var(--space-xxl) 0;
+        --margin-element: 0 0 var(--space-lg) 0;
+        --margin-element-sm: 0 0 var(--space-sm) 0;
+
+        /* filters */
+        --image-filter: grayscale(80%) brightness(80%);
+
+        /* timings */
+        --link-transition-duration: 0.75s;
+        --title-transition-duration: 0.3s;
+
+        /* layout helpers */
+        --press-scale: 0.97;
+        --learn-band: clamp(14rem, 38svh, 24rem);
+        --learn-tuck: 3rem;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        html {
+            scroll-behavior: smooth;
+        }
+    }
+}
+
+@layer reset {
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        scrollbar-color: var(--white-gray) var(--blacker);
+    }
+
+    ul,
+    ol {
+        list-style: none;
+    }
+
+    a {
+        text-decoration: none;
+        color: inherit;
+    }
+
+    img {
+        max-inline-size: 100%;
+        block-size: auto;
+    }
+
+    button,
+    input,
+    optgroup,
+    select,
+    textarea {
+        font-family: inherit;
+        font-size: 100%;
+        line-height: 1.15;
+        margin: 0;
+    }
+
+    button,
+    input {
+        overflow: visible;
+    }
+
+    button,
+    select {
+        text-transform: none;
+    }
+
+    button,
+    [type='button'],
+    [type='reset'],
+    [type='submit'] {
+        -webkit-appearance: button;
+        appearance: button;
+    }
+
+    /* remove firefox inner focus */
+    button::-moz-focus-inner,
+    [type='button']::-moz-focus-inner,
+    [type='reset']::-moz-focus-inner,
+    [type='submit']::-moz-focus-inner {
+        border-style: none;
+        padding: 0;
+    }
+
+    fieldset {
+        border: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    textarea {
+        overflow: auto;
+        resize: vertical;
+    }
+}
+
+@layer base {
+    /* lenis */
+    html {
+        &.lenis,
+        &.lenis body {
+            block-size: auto;
+        }
+
+        &.lenis.lenis-smooth {
+            scroll-behavior: auto;
+        }
+    }
+
+    html,
+    body {
+        --timing: 0.75s;
+        inline-size: 100%;
+        background-color: var(--bg);
+        color: var(--fg);
+        scrollbar-gutter: stable;
+        margin: 0;
+    }
+
+    body {
+        cursor:
+            url('https://cdn.jsdelivr.net/gh/gabeatwell/portfolio-assets@assets-1/images/pointer.svg'),
+            auto;
+        font-family: var(--bronova);
+        font-size: 16px;
+        font-weight: 500;
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        inline-size: 100%;
+        block-size: auto;
+        min-block-size: 100svh;
+    }
+
+    /* center main svg illustrations */
+    main > svg {
+        display: block;
+        margin-inline: auto;
+        max-inline-size: 75%;
+        block-size: auto;
+        text-align: center;
+    }
+
+    img {
+        font-style: italic;
+        block-size: auto;
+        max-inline-size: 100%;
+    }
+
+    /* reserve aspect ratio to reduce layout shift */
+    img:not([inline-size]):not([block-size]) {
+        aspect-ratio: 16 / 9;
+        inline-size: 100%;
+        block-size: auto;
+    }
+
+    /* minimum height for lazy images before load */
+    [loading='lazy'] {
+        min-block-size: 200px;
+    }
+}
+
+@layer typography {
+    a {
+        cursor: pointer;
+        text-underline-offset: 0.3rem;
+    }
+
+    h1 {
+        text-align: center;
+        color: var(--fg);
+        font-family: var(--ultra);
+    }
+
+    h2 {
+        text-align: center;
+        color: var(--clr-blue-500);
+        font-family: var(--bronova);
+    }
+
+    h3,
+    h4 {
+        text-align: center;
+        font-family: var(--bronova);
+        color: var(--clr-gray-500-fade);
+    }
+}
+
+@layer utilities {
+    .visually-hidden {
+        position: absolute;
+        clip: rect(0 0 0 0);
+        clip-path: inset(50%);
+        overflow: hidden;
+        inline-size: 1px;
+        block-size: 1px;
+        white-space: nowrap;
+        margin: -1px;
+        padding: 0;
+        border: 0;
+        display: none;
+    }
+
+    .indent {
+        text-indent: 1em;
+    }
+
+    /* reserve space to prevent layout shifts */
+    .cls-container {
+        min-block-size: var(--min-content-block-size, 200px);
+        contain: layout;
+    }
+
+    /* hero sections - reserve full viewport */
+    .cls-hero {
+        min-block-size: 100vh;
+        contain: layout;
+    }
+
+    /* images without explicit dimensions */
+    .cls-image {
+        aspect-ratio: 16 / 9;
+        inline-size: 100%;
+        block-size: auto;
+    }
+
+    /* full bleed canvas positioning */
+    .cls-canvas {
+        position: absolute;
+        top: 0;
+        left: 0;
+        inline-size: 100%;
+        block-size: 100%;
+        min-block-size: 100vh;
+        display: block;
+    }
+
+    /* defer off-screen visibility */
+    .cv-auto {
+        content-visibility: auto;
+    }
+}
+
+@layer theming {
+    :root {
+        /* raw palette */
+        --blackest: oklch(11% 0 0);
+        --blacker: oklch(0.2809 0 0);
+        --white-gray: oklch(0.8297 0 0 / 90.2%);
+        --white: oklch(0.8853 0 0 / 90.2%);
+        --sky: oklch(0.726 0.1068 207.66 / 50.2%);
+        --light-sky: oklch(0.726 0.1068 207.66 / 80.2%);
+        --purple: oklch(0.6383 0.1895 268.76 / 60%);
+        --light-purple: oklch(0.6383 0.1895 268.76 / 80%);
+        --yellow: oklch(0.7292 0.148 87.23 / 74.9%);
+        --dark-yellow: oklch(0.512 0.0938 88.85);
+        --dark-blue: oklch(0.4506 0.0844 244.06 / 74.9%);
+        --blue: oklch(0.5506 0.0844 244.06 / 74.9%);
+        --darker-blue: oklch(0.288 0.061 240.78 / 74.9%);
+        --darkest-blue: oklch(0.2285 0.0512 240.51 / 74.9%);
+        --pale: oklch(0.6936 0.1414 83.49);
+        --dark-pale: oklch(0.4936 0.1414 83.49);
+        --light-gray: oklch(0.5957 0.0036 17.26);
+        --gray: oklch(0.5103 0 0);
+        --faint-gray: oklch(0.5103 0 0 / 0.1);
+        --dark-gray: oklch(0.3715 0 0);
+        --darker-gray: oklch(0.2915 0 0);
+        --dark-faint-gray: oklch(0.3715 0 0 / 0.1);
+        --clr-success-500-light: oklch(0.5771 0.1593 143.16);
+        --clr-success-500-dark: oklch(0.4898 0.1434 141.2);
+        --clr-fail-500-light: oklch(0.5189 0.175 25.76);
+        --clr-fail-500-dark: oklch(0.2931 0.151 24.57);
+        --clr-warning-500-light: oklch(0.6126 0.1451 94.89);
+        --clr-warning-500-dark: oklch(0.5622 0.0838 88.85);
+
+        --clr-hero-gradient: linear-gradient(
+            135deg,
+            rgba(23, 38, 44, 0.95) 0%,
+            rgba(30, 60, 80, 0.9) 30%,
+            rgba(45, 85, 120, 0.85) 60%,
+            rgba(20, 40, 60, 0.95) 100%
+        );
+    }
+
+    /* tier 1: light-dark() + oklch */
+    @supports (background: light-dark(white, black)) {
+        :root {
+            --clr-contribution-bg: light-dark(var(--white), var(--blackest));
+            --clr-light-500: light-dark(
+                oklch(from var(--blackest) 0.1 c h),
+                oklch(from var(--white) 0.98 c h)
+            );
+            --clr-light-500-fade: color-mix(
+                in oklch,
+                var(--clr-light-500) 80%,
+                transparent 20%
+            );
+            --clr-dark-500: light-dark(
+                oklch(from var(--white) 0.9 c h),
+                oklch(from var(--blackest) 0.1 c h)
+            );
+            --clr-dark-500-fade: color-mix(
+                in oklch,
+                var(--clr-dark-500) 80%,
+                transparent 20%
+            );
+            --clr-hero-text: light-dark(
+                oklch(from var(--light-gray) 0.45 c h),
+                var(--white)
+            );
+            --clr-purple-500: light-dark(var(--light-purple), var(--purple));
+            --clr-blue-500-fade: color-mix(
+                in oklch,
+                var(--clr-blue-500) 80%,
+                transparent 20%
+            );
+            --clr-gray-500-fade: color-mix(
+                in oklch,
+                var(--clr-gray-500) 80%,
+                transparent 20%
+            );
+            --clr-green-500: light-dark(
+                var(--clr-success-500-dark),
+                var(--clr-success-500-light)
+            );
+            --clr-btn-900: light-dark(var(--blackest), var(--white));
+            --clr-btn-600: light-dark(var(--yellow), var(--purple));
+            --clr-btn-700: light-dark(var(--purple), var(--light-purple));
+            --clr-sun-500: light-dark(var(--yellow), var(--pale));
+            --clr-moon-500: light-dark(var(--dark-blue), var(--sky));
+            --clr-success-500: light-dark(
+                var(--clr-success-500-light),
+                var(--clr-success-500-dark)
+            );
+            --clr-fail-500: light-dark(
+                var(--clr-fail-500-light),
+                var(--clr-fail-500-dark)
+            );
+            --clr-warning-500: light-dark(
+                var(--clr-warning-500-dark),
+                var(--clr-warning-500-light)
+            );
+            --clr-blue-500: light-dark(var(--dark-blue), var(--sky));
+            --clr-gray-500: light-dark(
+                var(--dark-faint-gray),
+                var(--faint-gray)
+            );
+            --clr-success-muted: color-mix(
+                in oklch,
+                var(--clr-success-500) 45%,
+                var(--clr-dark-500)
+            );
+
+            /* main theming */
+            --bg: var(--clr-dark-500);
+            --fg: var(--clr-light-500);
+            --accent: var(--clr-warning-500);
+            --muted: var(--clr-success-muted);
+            --random: var(--clr-warning-500);
+        }
+
+        html:has(#manual-theme:not(:checked)) {
+            --clr-contribution-bg: var(--white);
+            --clr-light-500-fade: oklch(0.1 0 0 / 0.8);
+            --clr-light-500: oklch(0.1 0 0);
+            --clr-dark-500: oklch(0.9 0 0);
+            --clr-dark-500-fade: oklch(36.484% 0.00136 15.538 / 0.92);
+            --clr-hero-text: oklch(0.45 0 17.26);
+            --clr-purple-500: var(--light-purple);
+            --clr-blue-500: var(--dark-blue);
+            --clr-blue-500-fade: color-mix(
+                in oklch,
+                var(--dark-blue) 80%,
+                transparent 20%
+            );
+            --clr-gray-500: var(--dark-faint-gray);
+            --clr-gray-500-fade: color-mix(
+                in oklch,
+                var(--dark-faint-gray) 80%,
+                transparent 20%
+            );
+            --clr-green-500: var(--clr-success-500-dark);
+            --clr-btn-900: var(--blackest);
+            --clr-btn-600: var(--yellow);
+            --clr-btn-700: var(--purple);
+            --clr-sun-500: var(--yellow);
+            --clr-moon-500: var(--dark-blue);
+            --clr-success-500: var(--clr-success-500-light);
+            --clr-fail-500: var(--clr-fail-500-light);
+            --clr-warning-500: var(--clr-warning-500-dark);
+        }
+        html:has(#manual-theme:checked) {
+            --clr-contribution-bg: var(--blackest);
+            --clr-light-500: oklch(0.98 0 0);
+            --clr-light-500-fade: oklch(0.98 0 0 / 0.8);
+            --clr-dark-500: oklch(0.1 0 0);
+            --clr-dark-500-fade: oklch(63.334% 0.00117 16.319 / 0.92);
+            --clr-hero-text: var(--white);
+            --clr-purple-500: var(--purple);
+            --clr-blue-500: var(--sky);
+            --clr-blue-500-fade: color-mix(
+                in oklch,
+                var(--dark-blue) 80%,
+                transparent 20%
+            );
+            --clr-gray-500: var(--faint-gray);
+            --clr-gray-500-fade: color-mix(
+                in oklch,
+                var(--dark-faint-gray) 80%,
+                transparent 20%
+            );
+            --clr-green-500: var(--clr-success-500-light);
+            --clr-btn-900: var(--white);
+            --clr-btn-600: var(--purple);
+            --clr-btn-700: var(--light-purple);
+            --clr-sun-500: var(--pale);
+            --clr-moon-500: var(--sky);
+            --clr-success-500: var(--clr-success-500-dark);
+            --clr-fail-500: var(--clr-fail-500-dark);
+            --clr-warning-500: var(--clr-warning-500-light);
+        }
+    }
+
+    /* fallback when light-dark() is unsupported */
+    @supports not (background: light-dark(white, black)) {
+        html[data-theme='dark'] {
+            --bg: oklch(0.1 0 0);
+            --fg: oklch(0.98 0 0);
+            --accent: var(--clr-warning-500);
+            --muted: color-mix(in oklch, var(--clr-success-500) 45%, var(--bg));
+
+            --clr-contribution-bg: var(--blackest);
+            --clr-light-500: oklch(0.98 0 0);
+            --clr-light-500-fade: oklch(0.98 0 0 / 0.8);
+            --clr-dark-500: oklch(0.1 0 0);
+            --clr-dark-500-fade: oklch(63.334% 0.00117 16.319 / 0.92);
+            --clr-hero-text: var(--white);
+            --clr-purple-500: var(--purple);
+            --clr-blue-500: var(--sky);
+            --clr-blue-500-fade: color-mix(
+                in oklch,
+                var(--dark-blue) 80%,
+                transparent 20%
+            );
+            --clr-gray-500: var(--faint-gray);
+            --clr-gray-500-fade: color-mix(
+                in oklch,
+                var(--dark-faint-gray) 80%,
+                transparent 20%
+            );
+            --clr-green-500: var(--clr-success-500-light);
+            --clr-btn-900: var(--white);
+            --clr-btn-600: var(--purple);
+            --clr-btn-700: var(--light-purple);
+            --clr-sun-500: var(--pale);
+            --clr-moon-500: var(--sky);
+            --clr-success-500: var(--clr-success-500-dark);
+            --clr-fail-500: var(--clr-fail-500-dark);
+            --clr-warning-500: var(--clr-warning-500-light);
+        }
+        html[data-theme='light'] {
+            --bg: oklch(0.9 0 0);
+            --fg: oklch(0.2 0 0);
+
+            --clr-contribution-bg: var(--white);
+            --clr-light-500-fade: oklch(0.1 0 0 / 0.8);
+            --clr-light-500: oklch(0.1 0 0);
+            --clr-dark-500: oklch(0.9 0 0);
+            --clr-dark-500-fade: oklch(36.484% 0.00136 15.538 / 0.92);
+            --clr-hero-text: oklch(0.45 0 17.26);
+            --clr-purple-500: var(--light-purple);
+            --clr-blue-500: var(--dark-blue);
+            --clr-blue-500-fade: color-mix(
+                in oklch,
+                var(--dark-blue) 80%,
+                transparent 20%
+            );
+            --clr-gray-500: var(--dark-faint-gray);
+            --clr-gray-500-fade: color-mix(
+                in oklch,
+                var(--dark-faint-gray) 80%,
+                transparent 20%
+            );
+            --clr-green-500: var(--clr-success-500-dark);
+            --clr-btn-900: var(--blackest);
+            --clr-btn-600: var(--yellow);
+            --clr-btn-700: var(--purple);
+            --clr-sun-500: var(--yellow);
+            --clr-moon-500: var(--dark-blue);
+            --clr-success-500: var(--clr-success-500-light);
+            --clr-fail-500: var(--clr-fail-500-light);
+            --clr-warning-500: var(--clr-warning-500-dark);
+        }
+    }
+
+    /* tier 2: relative colors */
+    @supports (color: oklch(from white 0 0 0)) and
+        (background: light-dark(white, black)) {
+        :root {
+            --clr-dark-500: light-dark(
+                oklch(from var(--white) 0.9 c h),
+                oklch(from var(--blackest) 0.1 c h)
+            );
+            --clr-dark-500-fade: light-dark(
+                oklch(from var(--clr-dark-500) l c h / 0.8)
+            );
+            --clr-light-500: light-dark(
+                oklch(from var(--blackest) 0.1 c h),
+                oklch(from var(--white) 0.98 c h)
+            );
+            --clr-light-500-fade: oklch(from var(--clr-light-500) l c h / 0.5);
+            --clr-hero-text: light-dark(
+                oklch(from var(--light-gray) 0.45 c h),
+                var(--white)
+            );
+            --clr-blue-500-fade: oklch(
+                from var(--clr-blue-500) l c h / calc(a * 0.8)
+            );
+            --clr-gray-500-fade: oklch(
+                from var(--clr-gray-500) l c h / calc(a * 0.8)
+            );
+            --accent: light-dark(
+                oklch(from var(--clr-warning-500-dark) 0.68 c h),
+                oklch(from var(--clr-warning-500-light) 0.82 c h)
+            );
+        }
+    }
+
+    /* color-scheme and screenshot filter per theme */
+    html[data-theme='dark'],
+    html:has(#manual-theme:checked) {
+        --screenshot-filter: none;
+        color-scheme: dark;
+    }
+    html[data-theme='light'],
+    html:has(#manual-theme):not(:has(#manual-theme:checked)) {
+        --screenshot-filter: invert(1) hue-rotate(180deg);
+        color-scheme: light;
+    }
+}
+
+/* random page background palettes (data-bg) */
+:root[data-bg='blue'] {
+    --bg: var(--clr-blue-500);
+    --fg: var(--clr-light-500);
+}
+:root[data-bg='success'] {
+    --bg: var(--clr-success-500);
+    --fg: var(--clr-light-500);
+}
+:root[data-bg='gray'] {
+    --bg: var(--clr-gray-500);
+    --fg: var(--clr-light-500);
+}
+
+/* refined data-bg colors with relative oklch */
+@supports (color: oklch(from red 0 0 0)) {
+    :root[data-bg='blue'] {
+        --bg: oklch(from var(--clr-blue-500) 0.39 c h / 1);
+        --fg: oklch(0.98 0 0);
+    }
+
+    :root[data-bg='blue'][data-theme='dark'],
+    :root[data-bg='blue']:has(#manual-theme:checked) {
+        --bg: oklch(from var(--clr-blue-500) 0.26 c h / 1);
+        --fg: oklch(0.98 0 0);
+    }
+
+    :root[data-bg='gray'] {
+        --bg: oklch(from var(--clr-gray-500) 0.42 c h / 1);
+        --fg: oklch(0.98 0 0);
+    }
+
+    :root[data-bg='gray'][data-theme='dark'],
+    :root[data-bg='gray']:has(#manual-theme:checked) {
+        --bg: oklch(from var(--clr-gray-500) 0.34 c h / 1);
+        --fg: oklch(0.98 0 0);
+    }
+}
+
+/* neutralize pico link styles */
+a:not(#_):not(#_),
+[role='link']:not(#_):not(#_) {
+    --pico-text-decoration: none;
+    --pico-underline: transparent;
+    text-decoration: none;
+}
+
+/* keep underlines on prose links */
+p a:not(#_):not(#_),
+.prose a:not(#_):not(#_) {
+    --pico-text-decoration: underline;
+    --pico-underline: currentcolor;
+}
+
+/* view transitions */
+@view-transition {
+    navigation: auto;
+}
+
+/* keep nav above page transition snapshots */
+nav.navigation {
+    view-transition-name: site-nav;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+    z-index: 0;
+}
+::view-transition-group(site-nav) {
+    z-index: 50;
+}
+
+::view-transition-group(.heading-transition) {
+    z-index: 1;
+}
+
+:root {
+    --vt-duration: 0.75s;
+    --vt-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+/* theme wipe: old snapshot stays put */
+html.theme-transitioning::view-transition-old(root) {
+    animation: none;
+}
+/* theme wipe: new snapshot expands as a circle */
+html.theme-transitioning::view-transition-new(root) {
+    animation: circle-reveal var(--vt-duration) var(--vt-ease) forwards;
+    clip-path: circle(100% at var(--x) var(--y));
+}
+
+@keyframes circle-reveal {
+    from {
+        clip-path: circle(0px at var(--x) var(--y));
+    }
+    to {
+        clip-path: circle(var(--r, 150vmax) at var(--x) var(--y));
+    }
+}
+
+/* strip named transitions during theme wipe */
+html.theme-transitioning [style*='view-transition-name'] {
+    view-transition-name: none;
+}
+
+/* avoid double color animation behind the wipe */
+html.theme-transitioning,
+html.theme-transitioning body {
+    transition: none;
+}
+
+/* force light nav chrome on dark intro pages */
+.dark-intro-page nav.navigation {
+    --fg: oklch(0.8853 0 0 / 90.2%);
+    --clr-light-400: oklch(0.8297 0 0 / 90.2%);
+    --bg: oklch(11% 0 0);
+}
+
+/* tunnel mode forces near-black surfaces in light theme */
+html[data-theme='light'].tunnel-active,
+html[data-theme='light'].tunnel-active body,
+html[data-theme='light'].tunnel-active .teeth-intro {
+    background-color: #0a0a0a !important;
+
+    nav.navigation {
+        --fg: #ffffff;
+        --clr-light-500-fade: rgba(255, 255, 255, 0.9);
+        --bg: #0a0a0a;
+
+        & .nav-link {
+            --clr-light-500-fade: #ccc;
+
+            &.mobile {
+                --fg: #121212;
+            }
+        }
+    }
+}
+
+/* mobile-specific tunnel nav overrides */
+html[data-theme='light'].tunnel-active nav.navigation {
+    @media (width < 768px) {
+        /* Burger .bar */
+        --clr-light-500: #f2f2f2;
+
+        /* NavLink text color */
+        --clr-light-500-fade: #ccc;
+
+        /* .mobile menu */
+        --clr-dark-500: #1a1a1a;
+    }
+}
+
+/* open mobile menu when hamburger is checked */
+.navigation:has(#nav-toggle:checked) .mobile {
+    display: flex;
+    flex-direction: column;
+    opacity: 1;
+    visibility: visible;
+    transform: scale(1);
+    transition-delay: 0ms;
+}
+
+/* lock body scroll while mobile menu is open */
+body:has(#nav-toggle:checked) {
+    overflow: hidden;
+}
+
+/* desktop: always allow scroll and hide mobile menu */
+@media (min-width: 755px) {
+    body:has(#nav-toggle:checked) {
+        overflow: auto;
+    }
+    .mobile {
+        display: none;
+    }
+}
+
+/* reduce motion preferences */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.001ms;
+        animation-iteration-count: 1;
+        transition-duration: 0.001ms;
+        transition-delay: 0ms;
+        scroll-behavior: auto;
+    }
+
+    ::view-transition-group(*),
+    ::view-transition-old(*),
+    ::view-transition-new(*) {
+        animation: none;
+    }
+
+    .mobile,
+    .hamburger .bar {
+        transition: none;
+    }
+}

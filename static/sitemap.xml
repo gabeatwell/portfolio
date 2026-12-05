@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset
+      xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9
+            http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
+
+<url>
+  <loc>https://atwell.dev/</loc>
+  <lastmod>2025-01-06T00:00:00+00:00</lastmod>
+  <priority>1.00</priority>
+  <changefreq>weekly</changefreq>
+</url>
+<url>
+  <loc>https://atwell.dev/threejs-blog</loc>
+  <lastmod>2025-01-06T00:00:00+00:00</lastmod>
+  <priority>0.80</priority>
+  <changefreq>monthly</changefreq>
+</url>
+<url>
+  <loc>https://atwell.dev/about</loc>
+  <lastmod>2025-01-06T00:00:00+00:00</lastmod>
+  <priority>0.80</priority>
+  <changefreq>monthly</changefreq>
+</url>
+<url>
+  <loc>https://atwell.dev/projects</loc>
+  <lastmod>2025-01-06T00:00:00+00:00</lastmod>
+  <priority>0.80</priority>
+  <changefreq>weekly</changefreq>
+</url>
+<url>
+  <loc>https://atwell.dev/learn</loc>
+  <lastmod>2025-01-06T00:00:00+00:00</lastmod>
+  <priority>0.80</priority>
+  <changefreq>monthly</changefreq>
+</url>
+<url>
+  <loc>https://atwell.dev/contact/hire</loc>
+  <lastmod>2025-01-06T00:00:00+00:00</lastmod>
+  <priority>0.80</priority>
+  <changefreq>monthly</changefreq>
+</url>
+<url>
+  <loc>https://atwell.dev/contact</loc>
+  <lastmod>2024-09-03T22:33:15+00:00</lastmod>
+  <priority>0.80</priority>
+  <changefreq>monthly</changefreq>
+</url>
+<url>
+  <loc>https://atwell.dev/learn/greensock</loc>
+  <lastmod>2024-09-03T22:33:15+00:00</lastmod>
+  <priority>0.64</priority>
+  <changefreq>monthly</changefreq>
+</url>
+<url>
+  <loc>https://atwell.dev/learn/sveltekit</loc>
+  <lastmod>2024-09-03T22:33:15+00:00</lastmod>
+  <priority>0.64</priority>
+  <changefreq>monthly</changefreq>
+</url>
+<url>
+  <loc>https://atwell.dev/learn/advanced</loc>
+  <lastmod>2024-09-03T22:33:15+00:00</lastmod>
+  <priority>0.64</priority>
+  <changefreq>monthly</changefreq>
+</url>
+
+
+
+</urlset>

@@ -1,0 +1,72 @@
+h1 {
+    color: var(--clr-light-500-fade);
+    color: var(--fg);
+}
+h2 {
+    font-family: var(--thunder);
+    font-size: clamp(var(--h5), 2.5vw, var(--h2));
+    font-weight: 800;
+}
+h3 {
+    color: oklch(0.98 0 0);
+    color: var(--fg);
+}
+p {
+    color: oklch(0.98 0 0);
+    color: var(--fg);
+}
+
+.post-content h2 {
+    margin-top: 1.5em;
+    font-family: var(--ultra);
+    font-size: clamp(var(--h3), 4vw, var(--lg));
+
+    color: var(--clr-dark-500);
+    text-shadow:
+        0 0 1px var(--clr-dark-500),
+        -2px -2px 0 var(--clr-success-500),
+        2px -2px 0 var(--clr-success-500),
+        -2px 2px 0 var(--clr-success-500),
+        2px 2px 0 var(--clr-success-500),
+        -2px 0 0 var(--clr-success-500),
+        2px 0 0 var(--clr-success-500),
+        0 -2px 0 var(--clr-success-500),
+        0 2px 0 var(--clr-success-500);
+
+    @media (width <= 768px) {
+        margin-top: 3em;
+    }
+}
+
+.geometry-grid {
+    column-count: 3;
+    column-gap: 1.5em;
+    margin-bottom: 2em;
+
+    @media (max-width: 768px) {
+        column-count: 1;
+    }
+}
+
+code {
+    font-size: var(--h6);
+}
+
+a {
+    color: var(--accent);
+    font-weight: 900;
+}
+
+.post-content li,
+.post-content li strong {
+    color: oklch(0.98 0 0);
+    color: var(--fg);
+}
+.post-content ul li {
+    list-style-type: circle;
+}
+
+.blog-post ::view-transition-group(*) {
+    animation-duration: 0.75s;
+    animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}

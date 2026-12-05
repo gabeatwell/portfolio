@@ -1,0 +1,8 @@
+packages:
+    - '.'
+allowBuilds:
+    canvas: true
+    esbuild: true
+    sharp: true
+    svelte-language-server: true
+    workerd: true

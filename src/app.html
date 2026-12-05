@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+    <head>
+        <meta charset="utf-8" />
+        <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+        />
+        <meta
+            name="google-site-verification"
+            content="7SxzsELTy8SYQ2aS3OxawOwfgQeaGfx64HvrJQd4rN4"
+        />
+        <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png" />
+        <link
+            rel="apple-touch-icon"
+            sizes="180x180"
+            href="/icons/apple-touch-icon-180x180.png"
+        />
+        <meta name="apple-mobile-web-app-capable" content="yes" />
+        <meta name="mobile-web-app-capable" content="yes" />
+        <meta name="apple-mobile-web-app-title" content="Atwell UI" />
+        <link rel="manifest" href="/manifest.json" />
+        <script>
+            document.documentElement.classList.add('js');
+        </script>
+        %sveltekit.head%
+        <link
+            rel="preload"
+            as="font"
+            type="font/woff2"
+            href="/fonts/Bronova-bold.woff2"
+            crossorigin
+        />
+        <link
+            rel="preload"
+            as="font"
+            type="font/woff2"
+            href="/fonts/Bronova-Regular.woff2"
+            crossorigin
+        />
+        <link
+            rel="preload"
+            as="font"
+            type="font/woff"
+            href="/fonts/Courier-Prime.woff"
+            crossorigin
+        />
+        <link
+            rel="preload"
+            as="font"
+            type="font/woff2"
+            href="/fonts/Ultra-Regular.woff2"
+            crossorigin
+        />
+
+        <script>
+            history.scrollRestoration = 'manual';
+            if (!location.hash) window.scrollTo(0, 0);
+
+            try {
+                const s = localStorage.getItem('theme');
+                const dark =
+                    s !== null
+                        ? s === 'dark'
+                        : !matchMedia('(prefers-color-scheme: light)').matches;
+                document.documentElement.dataset.theme = dark
+                    ? 'dark'
+                    : 'light';
+            } catch {
+                document.documentElement.dataset.theme = 'dark';
+            }
+        </script>
+        <script>
+            (function () {
+                const bgs = ['blue', 'gray'];
+                document.documentElement.dataset.bg =
+                    bgs[Math.floor(Math.random() * bgs.length)];
+            })();
+        </script>
+        <noscript>
+            <style>
+                .loading-wrapper {
+                    display: none !important;
+                }
+            </style>
+        </noscript>
+    </head>
+    <body data-sveltekit-preload-data="hover">
+        <div style="display: contents">%sveltekit.body%</div>
+
+        <noscript>
+            <div
+                style="
+                    background: #111;
+                    color: #fff;
+                    text-align: center;
+                    padding: 0.75rem 1rem;
+                    font-family: sans-serif;
+                    font-size: 0.95rem;
+                "
+            >
+                This site works without JavaScript, but some animations and
+                interactive features are limited.
+            </div>
+        </noscript>
+    </body>
+</html>

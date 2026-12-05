@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /.well-known/
+Disallow: /cgi-bin/
+
+# Sitemap location
+Sitemap: https://atwell.dev/sitemap.xml
+
+# Crawl delay to prevent overloading
+Crawl-delay: 1
