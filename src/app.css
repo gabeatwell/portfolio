@@ -363,6 +363,7 @@
     :root {
         /* raw palette */
         --blackest: oklch(11% 0 0);
+        --lightblackest: oklch(20% 0 0);
         --blacker: oklch(0.2809 0 0);
         --white-gray: oklch(0.8297 0 0 / 90.2%);
         --white: oklch(0.8853 0 0 / 90.2%);
@@ -536,6 +537,7 @@
             --clr-success-500: var(--clr-success-500-dark);
             --clr-fail-500: var(--clr-fail-500-dark);
             --clr-warning-500: var(--clr-warning-500-light);
+            --clr-black: var(--lightblackest);
         }
     }
 
@@ -575,6 +577,7 @@
             --clr-success-500: var(--clr-success-500-dark);
             --clr-fail-500: var(--clr-fail-500-dark);
             --clr-warning-500: var(--clr-warning-500-light);
+            --clr-black: var(--lightblackest);
         }
         html[data-theme='light'] {
             --bg: oklch(0.9 0 0);
@@ -641,6 +644,7 @@
                 oklch(from var(--clr-warning-500-dark) 0.68 c h),
                 oklch(from var(--clr-warning-500-light) 0.82 c h)
             );
+            --clr-black: oklch(from var(--lightblackest) 0.3 c h);
         }
     }
 
@@ -670,6 +674,10 @@
     --bg: var(--clr-gray-500);
     --fg: var(--clr-light-500);
 }
+:root[data-bg='black'] {
+    --bg: var(--clr-black);
+    --fg: var(--clr-light-500);
+}
 
 /* refined data-bg colors with relative oklch */
 @supports (color: oklch(from red 0 0 0)) {
@@ -692,6 +700,17 @@
     :root[data-bg='gray'][data-theme='dark'],
     :root[data-bg='gray']:has(#manual-theme:checked) {
         --bg: oklch(from var(--clr-gray-500) 0.34 c h / 1);
+        --fg: oklch(0.98 0 0);
+    }
+
+    :root[data-bg='black'] {
+        --bg: oklch(from var(--lightblackest) 0.32 c h / 1);
+        --fg: oklch(0.98 0 0);
+    }
+
+    :root[data-bg='black'][data-theme='dark'],
+    :root[data-bg='black']:has(#manual-theme:checked) {
+        --bg: oklch(from var(--lightblackest) 0.14 c h / 1);
         --fg: oklch(0.98 0 0);
     }
 }

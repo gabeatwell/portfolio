@@ -45,6 +45,7 @@
                     width="350"
                     aspectRatio="1/1"
                     viewTransitionName="gsap-logo"
+                    class="gsap"
                 />
             </a>
 
