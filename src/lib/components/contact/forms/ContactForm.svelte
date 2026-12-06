@@ -279,7 +279,7 @@
                     inline-size: var(--100);
                     background-color: transparent;
                     box-shadow: none;
-                    border: 3px solid oklch(from var(--bg) 0.5 c h);
+                    border: 3px solid oklch(from var(--bg) 0.8 c h);
                     border-radius: var(--radius);
                     caret-color: var(--sky);
                     color: var(--clr-light-500);
@@ -325,9 +325,9 @@
                     }
 
                     &::placeholder {
-                        color: oklch(from var(--fg) 0.8 c h);
+                        color: var(--fg);
                         font-size: clamp(var(--sm), 1vw, var(--h5));
-                        font-weight: 400;
+                        font-weight: 500;
                         opacity: 0.67;
                     }
                 }

@@ -43,7 +43,6 @@
             text-align: center;
             font-size: clamp(var(--xs), 1.5vw, var(--h4));
             line-height: 1.5;
-            color: var(--clr-light-500);
             margin: 0;
             padding: 0;
 

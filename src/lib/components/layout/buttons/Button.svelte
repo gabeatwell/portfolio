@@ -21,9 +21,9 @@
             font-family: var(--serif);
             font-size: clamp(var(--h5), 2vw, var(--h3));
             font-weight: 900;
-            border: 1px solid var(--blackest);
-            outline: 3px solid var(--blackest);
-            color: var(--blackest);
+            border: 1px solid var(--clr-black);
+            outline: 3px solid var(--clr-black);
+            color: var(--clr-black);
             border-radius: var(--radius);
             outline-offset: -7px;
             margin-inline: auto;
@@ -42,7 +42,7 @@
             }
 
             &:focus-visible {
-                outline: 1px solid var(--clr-light-500);
+                outline: 1px solid var(--fg);
                 background: transparent;
             }
 

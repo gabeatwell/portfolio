@@ -28,7 +28,7 @@
         block-size: fit-content;
         background-color: oklch(from var(--blackest) 0.25 c h / 0.45);
         border-radius: 8px;
-        border: 2px solid var(--clr-light-500);
+        border: 2px solid var(--clr-black);
         box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
         overflow: clip;
         transition: all 0.3s ease-out;

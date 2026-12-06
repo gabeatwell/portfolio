@@ -102,7 +102,7 @@
             margin-inline: auto;
 
             &:focus-visible {
-                outline: 1px solid var(--clr-light-500);
+                outline: 1px solid var(--fg);
                 outline-offset: 2px;
                 background-color: transparent;
             }
@@ -119,7 +119,7 @@
                 margin: 0;
                 color: var(--bg);
                 text-shadow:
-                    0 0 1px var(--clr-dark-500),
+                    0 0 1px var(--fg),
                     -3px -3px 0 var(--fg),
                     3px -3px 0 var(--fg),
                     -3px 3px 0 var(--fg),
@@ -141,14 +141,14 @@
 
                     text-shadow:
                         0 0 1px var(--clr-dark-500),
-                        -2px -2px 0 var(--clr-light-500),
-                        2px -2px 0 var(--clr-light-500),
-                        -2px 2px 0 var(--clr-light-500),
-                        2px 2px 0 var(--clr-light-500),
-                        -2px 0 0 var(--clr-light-500),
-                        2px 0 0 var(--clr-light-500),
-                        0 -2px 0 var(--clr-light-500),
-                        0 2px 0 var(--clr-light-500);
+                        -2px -2px 0 var(--fg),
+                        2px -2px 0 var(--fg),
+                        -2px 2px 0 var(--fg),
+                        2px 2px 0 var(--fg),
+                        -2px 0 0 var(--fg),
+                        2px 0 0 var(--fg),
+                        0 -2px 0 var(--fg),
+                        0 2px 0 var(--fg);
                 }
 
                 &:active {
@@ -198,7 +198,7 @@
             }
 
             &:focus-visible {
-                outline: 1px solid var(--clr-light-500);
+                outline: 1px solid var(--fg);
                 background: transparent;
                 box-shadow: none;
             }
