@@ -215,8 +215,8 @@
         left: 0;
         margin-block-start: 0.5rem;
         padding: 0.75rem;
-        background: var(--clr-dark-500);
-        border: 1px solid var(--clr-light-500);
+        background: var(--clr-black);
+        border: 1px solid oklch(from var(--clr-black) 0.05 c h);
         border-radius: var(--radius);
         box-shadow: 0 8px 24px oklch(from var(--clr-light-500) 0.3 c h / 0.15);
         opacity: 0;
@@ -250,7 +250,7 @@
             & .dropdown-link {
                 display: block;
                 padding: 0.4rem 0.6rem;
-                color: var(--clr-light-500);
+                color: var(--fg);
                 font-family: var(--bronova);
                 font-weight: 700;
                 text-decoration: none;
@@ -304,7 +304,7 @@
             flex-direction: column;
             gap: 0.4rem;
             text-decoration: none;
-            color: var(--clr-light-500);
+            color: var(--fg);
             border-radius: calc(var(--radius) - 2px);
             overflow: hidden;
             transition:

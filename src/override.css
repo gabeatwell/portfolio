@@ -1,3 +1,9 @@
+:root,
+:root[data-theme='light'],
+:root[data-theme='dark'] {
+    --pico-color: var(--fg);
+}
+
 pre:has(code) {
     --clr-blue-500-fade: oklch(from var(--clr-blue-500) 0.5 c h / 0.22);
     background: var(--clr-blue-500-fade) !important;

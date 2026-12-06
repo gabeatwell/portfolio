@@ -8,11 +8,9 @@ h2 {
     font-weight: 800;
 }
 h3 {
-    color: oklch(0.98 0 0);
     color: var(--fg);
 }
 p {
-    color: oklch(0.98 0 0);
     color: var(--fg);
 }
 
@@ -59,7 +57,6 @@ a {
 
 .post-content li,
 .post-content li strong {
-    color: oklch(0.98 0 0);
     color: var(--fg);
 }
 .post-content ul li {

@@ -75,7 +75,6 @@
                 margin-inline: auto;
                 margin-block: 0;
                 text-align: center;
-                color: var(--clr-light-500);
                 letter-spacing: 5px;
                 text-wrap: balance;
                 line-height: 1.1;
@@ -94,7 +93,6 @@
                 line-height: 1.1;
                 text-align: center;
                 padding: var(--padding-button-lg);
-                color: var(--clr-light-500);
                 text-shadow: 0 0 8px var(--clr-dark-500);
                 z-index: 6;
 

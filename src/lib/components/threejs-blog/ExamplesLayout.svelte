@@ -82,7 +82,6 @@
     <option value="HeroCanvas">hero section</option>
     <option value="PostProcess">post-processing</option>
     <option value="Loader">loading bar</option>
-    <!-- <option value="slaynet">slaynet</option> -->
     <option value="killgrid">killgrid</option>
     <option value="Carousel">image carousel</option>
 </select>
@@ -94,7 +93,8 @@
         bottom: 1.5em;
         left: 25%;
         transform: translateX(-50%);
-        color: var(--clr-light-500-fade);
+        background-color: oklch(from var(--clr-black) 0.05 c h);
+        color: oklch(from var(--fg) 0.9 c h);
         font-weight: 700;
         z-index: 99;
         touch-action: auto;
@@ -119,7 +119,7 @@
         position: fixed;
         top: 0;
         left: 0;
-        background-color: var(--clr-dark-500);
+        background-color: oklch(from var(--clr-black) 0.05 c h);
 
         @media (width <= 500px) {
             overflow-y: auto;
@@ -135,7 +135,6 @@
             position: relative;
 
             & p {
-                color: var(--clr-light-500-fade);
                 font-family: var(--bronova);
                 font-size: clamp(var(--sm), 1.25vw, var(--h5));
                 font-weight: 600;

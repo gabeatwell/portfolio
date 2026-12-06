@@ -95,7 +95,7 @@
                         <div class="bento-icons">
                             <svg
                                 xmlns="http://www.w3.org/2000/svg"
-                                fill="oklch(from var(--clr-blue-500) .23 c h)"
+                                fill="oklch(from var(--clr-blue-500) .5 c h)"
                                 viewBox="0 0 256 256"
                                 class="contact-bubble"
                                 ><path
@@ -164,7 +164,7 @@
                             <div class="bento-icons">
                                 <svg
                                     xmlns="http://www.w3.org/2000/svg"
-                                    fill="oklch(from var(--accent) .462 c h)"
+                                    fill="oklch(from var(--accent) .6 c h)"
                                     viewBox="0 0 256 256"
                                     class="lightbulb"
                                     ><path
@@ -292,10 +292,6 @@
         --space: 1rem;
         --surface-1: transparent;
         --surface-2: var(--clr-dark-500);
-        --gradient: radial-gradient(
-            oklch(from var(--fg) 0.7 c h) 10%,
-            var(--bg) 80%
-        );
     }
 
     * {
@@ -378,8 +374,7 @@
                 & .bento-item {
                     --radius: 0.15rem;
                     inline-size: 100%;
-                    background-color: var(--bg);
-                    background-image: var(--gradient);
+                    background-color: oklch(from var(--bg) 0.17 c h);
                     text-decoration: none;
                     display: flex;
                     flex-direction: column;
@@ -477,7 +472,7 @@
                         inline-size: fit-content;
                         margin-inline: auto;
                         pointer-events: none;
-                        color: oklch(from var(--fg) 0.14 c h);
+                        color: oklch(from var(--fg) 0.84 c h);
 
                         &:nth-child(2) {
                             margin-top: 0.5em;
@@ -488,7 +483,7 @@
                         font-family: var(--bronova);
                         font-size: clamp(var(--sm), 1.25vw, var(--h6));
                         font-weight: 300;
-                        color: oklch(from var(--fg) 0.26 c h);
+                        color: oklch(from var(--fg) 0.66 c h);
                         text-align: center;
                         padding-inline: 0.75em;
                         margin-bottom: 0;

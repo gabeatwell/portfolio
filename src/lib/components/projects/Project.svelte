@@ -117,17 +117,17 @@
                 text-decoration: none;
                 padding: 0;
                 margin: 0;
-                color: var(--clr-dark-500);
+                color: var(--bg);
                 text-shadow:
                     0 0 1px var(--clr-dark-500),
-                    -3px -3px 0 var(--clr-light-500),
-                    3px -3px 0 var(--clr-light-500),
-                    -3px 3px 0 var(--clr-light-500),
-                    3px 3px 0 var(--clr-light-500),
-                    -3px 0 0 var(--clr-light-500),
-                    3px 0 0 var(--clr-light-500),
-                    0 -3px 0 var(--clr-light-500),
-                    0 3px 0 var(--clr-light-500);
+                    -3px -3px 0 var(--fg),
+                    3px -3px 0 var(--fg),
+                    -3px 3px 0 var(--fg),
+                    3px 3px 0 var(--fg),
+                    -3px 0 0 var(--fg),
+                    3px 0 0 var(--fg),
+                    0 -3px 0 var(--fg),
+                    0 3px 0 var(--fg);
                 transition: scale 0.15s ease-out;
                 text-wrap: pretty;
                 line-height: 1.2;
@@ -209,12 +209,11 @@
                 border-radius: var(--radius);
                 max-inline-size: var(--100);
                 transition: scale 0.25s ease-out;
-                border: 1px solid oklch(from var(--fg) 0.6 c h);
+                border: 1px solid var(--fg);
                 padding: 0.2vw;
                 position: relative;
                 margin: 0;
                 object-fit: cover;
-                filter: var(--screenshot-filter, none);
 
                 anchor-name: --project-image;
 

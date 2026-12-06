@@ -59,17 +59,17 @@
                 line-height: 1.05;
                 text-align: center;
                 text-wrap: balance;
-                color: var(--clr-dark-500);
+                color: var(--clr-black);
                 text-shadow:
                     0 0 1px var(--clr-light-500),
-                    -3px -3px 0 var(--clr-btn-700),
-                    3px -3px 0 var(--clr-btn-700),
-                    -3px 3px 0 var(--clr-btn-700),
-                    3px 3px 0 var(--clr-btn-700),
-                    -3px 0 0 var(--clr-btn-700),
-                    3px 0 0 var(--clr-btn-700),
-                    0 -3px 0 var(--clr-btn-700),
-                    0 3px 0 var(--clr-btn-700);
+                    -3px -3px 0 oklch(from var(--bg) 0.8 c h),
+                    3px -3px 0 oklch(from var(--bg) 0.8 c h),
+                    -3px 3px 0 oklch(from var(--bg) 0.8 c h),
+                    3px 3px 0 oklch(from var(--bg) 0.8 c h),
+                    -3px 0 0 oklch(from var(--bg) 0.8 c h),
+                    3px 0 0 oklch(from var(--bg) 0.8 c h),
+                    0 -3px 0 oklch(from var(--bg) 0.8 c h),
+                    0 3px 0 oklch(from var(--bg) 0.8 c h);
 
                 translate: 0 var(--chapter-shift);
                 transform: skewY(var(--chapter-skew));

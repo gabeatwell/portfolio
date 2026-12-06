@@ -377,7 +377,7 @@
                 font-family: var(--bronova-bold);
                 font-size: clamp(var(--sm), 2vw, var(--h4));
                 font-weight: 700;
-                color: var(--clr-light-500);
+                color: oklch(from var(--fg) 0.9 c h);
                 margin-bottom: -0.2em;
                 text-transform: lowercase;
                 letter-spacing: 0.5px;
@@ -596,7 +596,6 @@
                 justify-content: flex-end;
                 gap: 0.5rem;
                 font-size: clamp(var(--xs), 2vw, var(--sm));
-                color: var(--clr-light-500);
                 opacity: 0.6;
                 margin-top: 1rem;
                 font-weight: 400;

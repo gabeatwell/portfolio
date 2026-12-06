@@ -120,8 +120,6 @@
             }
 
             & .explanation {
-                --clr-light-500-fade: oklch(from var(--clr-dark-500) 0.012 c h);
-                color: var(--clr-light-500-fade);
                 font-family: var(--bronova);
                 font-size: clamp(var(--sm), 1.25rem, var(--h4));
                 font-weight: 400;

@@ -53,8 +53,7 @@
 
 <style>
     .complete-post {
-        --clr-light-500-fade: oklch(from var(--clr-light-500) l c h / 0.4);
-        border: 2px solid var(--clr-light-500-fade);
+        border: 2px solid var(--fg);
         border-radius: var(--radius);
         padding: 0 0.05em;
 

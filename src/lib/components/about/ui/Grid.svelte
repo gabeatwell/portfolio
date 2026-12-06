@@ -77,7 +77,6 @@
             line-height: 1.35;
             text-align: start;
             font-size: clamp(var(--h6), 1.5vw, var(--h3));
-            color: var(--fg);
             margin-top: -1rem;
             hyphens: auto;
             letter-spacing: 0px;

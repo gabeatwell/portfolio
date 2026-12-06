@@ -85,7 +85,7 @@
         }
 
         .card-description {
-            color: var(--clr-light-500-fade);
+            color: var(--fg);
             font-size: clamp(var(--xs), 1.5vw, var(--h4));
             font-weight: 300;
             margin-bottom: 1rem;

@@ -16,7 +16,6 @@
 .text {
     hyphens: auto;
     padding-inline: auto;
-    color: var(--clr-light-500);
     max-inline-size: 100%;
 
     margin-bottom: 0.2rem;

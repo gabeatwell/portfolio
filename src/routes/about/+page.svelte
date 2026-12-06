@@ -124,7 +124,6 @@
                 margin-inline: auto;
                 background-color: transparent;
                 box-shadow: none;
-                color: var(--clr-light-500);
                 margin-bottom: 0;
 
                 @media (width >= 990px) {
@@ -138,7 +137,6 @@
             }
 
             & .biography {
-                color: var(--fg);
                 position: relative;
                 opacity: 1;
 
@@ -169,7 +167,6 @@
 
                     padding: 0;
                     inline-size: fit-content;
-                    color: var(--clr-light-500);
                     font-size: clamp(var(--xs), 2vw, var(--sm));
 
                     display: flex;
@@ -195,7 +192,6 @@
                     font-weight: 500;
                     line-height: 1.5;
                     z-index: 7;
-                    color: var(--fg);
                     text-align: start;
                     margin-bottom: 0;
 
@@ -262,7 +258,6 @@
                     }
 
                     & span {
-                        color: var(--fg);
                         padding-top: 0.25rem;
 
                         @media (width <= 768px) {
@@ -289,7 +284,6 @@
 
         & p {
             text-align: start;
-            color: var(--clr-light-500);
         }
     }
 

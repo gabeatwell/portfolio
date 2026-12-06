@@ -131,6 +131,7 @@
         border-radius: var(--radius);
         font-family: var(--bronova);
         letter-spacing: 2px;
+        background: var(--clr-black);
 
         /* closed state */
         opacity: 0;
@@ -194,20 +195,18 @@
 
     .heading {
         margin-top: 2.5rem;
-        color: var(--clr-light-500);
         font-size: clamp(var(--sm), 1.25vw, var(--h5));
         font-weight: 200;
     }
 
     .span-title {
-        color: var(--clr-blue-500);
+        color: var(--accent);
         font-family: var(--bronova-bold);
         font-size: clamp(var(--h6), 2.5vw, var(--h3));
         font-weight: 900;
     }
 
     .body {
-        color: var(--light-gray);
         font-size: clamp(var(--sm), 1.25vw, var(--h5));
         font-weight: 600;
     }

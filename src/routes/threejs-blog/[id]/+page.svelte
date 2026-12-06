@@ -105,18 +105,17 @@
         }
 
         & :global(pre code) {
-            --clr-light-500-fade: oklch(from var(--clr-light-500) l c h / 0.95);
-            background: var(--clr-dark-500);
-            border: 1px solid var(--clr-light-500-fade);
-            color: var(--clr-light-500-fade);
+            background: oklch(from var(--clr-black) 0.05 c h);
+            border: 1px solid var(--fg);
+            color: var(--fg);
             font-family: var(--mono);
             font-size: clamp(var(--sm), 1vw, 1.1rem);
             inline-size: fit-content;
         }
 
         & :global(code) {
-            background: var(--clr-dark-500);
-            color: var(--clr-light-500);
+            background: var(--clr-black);
+            color: var(--fg);
             font-family: var(--mono);
         }
     }

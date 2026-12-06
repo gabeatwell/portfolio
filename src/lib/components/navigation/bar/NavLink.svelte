@@ -69,7 +69,6 @@
         background-color: transparent;
         transition: opacity 0.15s ease-out;
         pointer-events: auto;
-
         position: relative;
         display: inline-flex;
         align-items: center;

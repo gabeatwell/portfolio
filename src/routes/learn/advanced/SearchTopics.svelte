@@ -124,7 +124,7 @@
 
         & input {
             --clr-light-500-fade: oklch(from var(--clr-light-500) l c h / 0.65);
-            border: 3px solid var(--clr-light-500-fade);
+            border: 3px solid oklch(from var(--bg) 0.4 c h);
             max-inline-size: 45vw;
             inline-size: 100%;
             margin-inline: auto;
@@ -133,8 +133,7 @@
             corner-shape: squircle;
             padding: 0 0 0 2em;
             font-size: clamp(1em, 2vw, 1.5rem);
-            color: var(--clr-light-500);
-            background-color: var(--clr-dark-500);
+            background-color: oklch(from var(--bg) 0.2 c h);
 
             anchor-name: --search-input;
 
@@ -149,9 +148,9 @@
 
             &::placeholder {
                 --clr-light-500-fade: oklch(
-                    from var(--clr-light-500) l c h / 0.45
+                    from var(--clr-light-500) l c h / 0.25
                 );
-                color: var(--clr-light-500-fade);
+                /*color: var(--clr-light-500);*/
             }
         }
 

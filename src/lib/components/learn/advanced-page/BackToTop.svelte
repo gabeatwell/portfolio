@@ -20,7 +20,7 @@
         position: relative;
         text-decoration: none;
         opacity: 0.8;
-        color: var(--clr-light-500-fade);
+        color: var(--fg);
         font-size: clamp(var(--sm), 1.5vw, var(--h6));
         font-weight: 600;
         display: flex;

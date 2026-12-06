@@ -175,11 +175,11 @@
     }
 
     .projects {
-        background: radial-gradient(
+        /*background: radial-gradient(
             circle,
             oklch(from var(--clr-dark-500) l c h / 1) 25%,
             oklch(from var(--bg) l c h) 75%
-        );
+        );*/
 
         & .bevel-border {
             position: relative;
@@ -198,7 +198,7 @@
                 content: '';
                 position: absolute;
                 inset: 0;
-                background: oklch(from var(--fg) 0.37 c h);
+                background: oklch(from var(--bg) 0.57 c h);
                 clip-path: polygon(
                     0 40px,
                     40px 0,
