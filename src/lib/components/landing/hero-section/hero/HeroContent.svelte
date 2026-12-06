@@ -162,6 +162,7 @@
 
                 &.tunnel {
                     color: var(--fg);
+                    color: var(--clr-light-500);
                 }
 
                 &.ribbon {

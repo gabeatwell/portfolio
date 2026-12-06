@@ -223,13 +223,12 @@
                 margin: 0;
 
                 & a {
-                    --clr-light-500-fade: oklch(
-                        from var(--clr-light-500) l c h / 0.55
-                    );
+                    --clr-light-500: oklch(from var(--clr-light-500) 0.8 c h);
                     font-family: var(--bronova-bold);
                     font-size: clamp(var(--sm), 0.8vw, var(--h5));
                     text-decoration: none;
-                    color: var(--clr-light-500-fade);
+                    color: var(--clr-light-500);
+                    color: oklch(from var(--bg) 0.75 c h);
                     display: block;
                     padding: 0.5em 1em;
                     border-radius: 0.5em;

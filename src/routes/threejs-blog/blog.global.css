@@ -1,6 +1,6 @@
 h1 {
-    color: var(--clr-light-500-fade);
     color: var(--fg);
+    color: oklch(from var(--bg) 0.7 c h);
 }
 h2 {
     font-family: var(--thunder);

@@ -133,7 +133,7 @@
     .go-back {
         text-shadow: none;
         text-decoration: none;
-        color: var(--clr-light-500);
+        color: oklch(from var(--bg) 0.7 c h);
         font-family: var(--bronova);
         font-size: clamp(var(--sm), 1.52vw, var(--h2));
         font-weight: 500;
