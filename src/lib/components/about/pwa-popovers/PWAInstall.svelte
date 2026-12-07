@@ -104,6 +104,8 @@
         }
 
         div {
+            color: var(--fg);
+            background: oklch(from var(--clr-black) 0.1 c h);
             @media (width <= 768px) {
                 min-inline-size: 95vw;
                 inline-size: 100%;

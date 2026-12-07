@@ -113,7 +113,8 @@
             position: fixed;
             inset: 0;
             overflow: clip;
-            color: var(--clr-light-500);
+            color: var(--fg);
+            background: oklch(from var(--clr-black) 0.1 c h);
 
             @media (width <= 768px) {
                 inline-size: 95%;
