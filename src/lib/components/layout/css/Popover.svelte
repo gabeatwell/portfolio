@@ -39,15 +39,16 @@
         align-content: center;
         margin: 1rem 0 0 0;
 
-        &:focus-visible {
-            outline: 1px solid var(--clr-light-500);
+        &:focus-visible,
+        &:focus {
+            outline: 1px solid var(--fg);
             background: transparent;
         }
 
         .popover-icon {
             anchor-name: --popover-anchor;
             background-color: transparent;
-            color: var(--clr-light-500);
+            color: var(--fg);
             inline-size: fit-content;
             font-family: var(--bronova);
             border-radius: 6px;
@@ -83,8 +84,9 @@
 
             &:focus,
             &:focus-visible {
-                outline: 1px solid var(--clr-light-500);
+                outline: 1px solid var(--fg);
                 background: transparent;
+                box-shadow: none;
             }
 
             &:active {
@@ -97,8 +99,7 @@
         }
 
         #popover {
-            --clr-light-500-fade: oklch(from var(--clr-light-500) l c h / 0.35);
-            border: 2px solid var(--clr-light-500-fade);
+            border: 2px solid oklch(from var(--clr-light-500) 0.25 c h);
             font-family: var(--bronova);
             font-size: clamp(var(--xs), 1.25vw, var(--h5));
             font-weight: 400;
@@ -163,7 +164,7 @@
     @starting-style {
         [popover]:popover-open {
             opacity: 0;
-            scale: 0.9;
+            scale: 1.3;
         }
     }
 

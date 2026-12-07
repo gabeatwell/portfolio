@@ -528,14 +528,14 @@
 
                     & .month-label {
                         font-size: 1.05rem;
-                        fill: var(--clr-light-500);
+                        fill: var(--fg);
                         opacity: 0.7;
                         font-weight: 400;
                     }
 
                     & .day-label {
                         font-size: 0.9rem;
-                        fill: var(--clr-light-500);
+                        fill: var(--fg);
                         opacity: 0.7;
                         font-weight: 400;
                     }
