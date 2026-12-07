@@ -114,6 +114,7 @@
             inset: 0;
             overflow: clip;
             color: var(--fg);
+            background: var(--blackest);
             background: oklch(from var(--clr-black) 0.1 c h);
 
             @media (width <= 768px) {

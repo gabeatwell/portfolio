@@ -1,7 +1,7 @@
 {
     "$schema": "https://json.schemastore.org/package.json",
     "name": "portfolio",
-    "version": "8.3.1",
+    "version": "8.3.2",
     "private": true,
     "packageManager": "pnpm@11.17.0",
     "engines": {
@@ -24,7 +24,9 @@
         "prepare": "husky",
         "assets:pin": "node scripts/pin-assets.js",
         "assets:check": "node scripts/check-cdn-assets.js",
-        "models:compress": "node scripts/compress-models.mjs"
+        "models:compress": "node scripts/compress-models.mjs",
+        "css:fallbacks": "node scripts/add-relative-color-fallbacks.mjs",
+        "css:fallbacks:write": "node scripts/add-relative-color-fallbacks.mjs --write"
     },
     "devDependencies": {
         "@sveltejs/adapter-cloudflare": "^8.0.0",

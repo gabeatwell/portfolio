@@ -49,6 +49,7 @@
 
         transform: translateZ(0);
         isolation: isolate;
+        background: var(--bg);
         background: oklch(from var(--bg) 0.3 c h);
 
         & .preloader-line {

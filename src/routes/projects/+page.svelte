@@ -198,6 +198,7 @@
                 content: '';
                 position: absolute;
                 inset: 0;
+                background: var(--bg);
                 background: oklch(from var(--bg) 0.57 c h);
                 clip-path: polygon(
                     0 40px,

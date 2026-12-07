@@ -105,6 +105,7 @@
         }
 
         & :global(pre code) {
+            background: var(--blackest);
             background: oklch(from var(--clr-black) 0.05 c h);
             border: 1px solid var(--fg);
             color: var(--fg);

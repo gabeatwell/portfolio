@@ -93,6 +93,7 @@
         bottom: 1.5em;
         left: 25%;
         transform: translateX(-50%);
+        background-color: var(--blackest);
         background-color: oklch(from var(--clr-black) 0.05 c h);
         color: oklch(from var(--fg) 0.9 c h);
         font-weight: 700;
@@ -119,6 +120,7 @@
         position: fixed;
         top: 0;
         left: 0;
+        background-color: var(--blackest);
         background-color: oklch(from var(--clr-black) 0.05 c h);
 
         @media (width <= 500px) {

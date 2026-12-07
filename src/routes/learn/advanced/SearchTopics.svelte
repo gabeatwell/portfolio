@@ -133,6 +133,7 @@
             corner-shape: squircle;
             padding: 0 0 0 2em;
             font-size: clamp(1em, 2vw, 1.5rem);
+            background-color: var(--bg);
             background-color: oklch(from var(--bg) 0.2 c h);
 
             anchor-name: --search-input;

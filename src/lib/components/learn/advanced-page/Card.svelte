@@ -26,6 +26,7 @@
     .card {
         inline-size: fit-content;
         block-size: fit-content;
+        background-color: var(--blackest);
         background-color: oklch(from var(--blackest) 0.25 c h / 0.45);
         border-radius: 8px;
         border: 2px solid var(--clr-black);
@@ -37,6 +38,7 @@
         margin: 0;
 
         @media (width <= 768px) {
+            background-color: var(--blackest);
             background-color: oklch(from var(--blackest) 0.35 c h / 0.65);
         }
 

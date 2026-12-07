@@ -99,6 +99,7 @@
         outline-offset: -7px;
         padding: var(--padding-button);
         color: var(--accent);
+        background-color: var(--bg);
         background-color: oklch(from var(--bg) 0.3 c h);
         font-family: var(--bronova);
         font-size: clamp(var(--h6), 1.5vw, var(--h3));

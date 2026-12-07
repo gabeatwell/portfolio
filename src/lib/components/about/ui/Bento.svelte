@@ -374,6 +374,7 @@
                 & .bento-item {
                     --radius: 0.15rem;
                     inline-size: 100%;
+                    background-color: var(--bg);
                     background-color: oklch(from var(--bg) 0.17 c h);
                     text-decoration: none;
                     display: flex;

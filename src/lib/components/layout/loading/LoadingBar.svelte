@@ -136,6 +136,7 @@
             inline-size: min(650px, 78vw);
             block-size: 3.7em;
             border-radius: 0.3rem;
+            background: var(--clr-dark-500);
             background: oklch(from var(--clr-dark-500) 0.75 c h / 0.18);
             overflow: hidden;
             position: relative;
@@ -158,6 +159,7 @@
                 & .solid-fill {
                     position: absolute;
                     inset: 0;
+                    background-color: var(--bg);
                     background-color: oklch(from var(--bg) 0.35 c h);
                     border: 2px solid oklch(from var(--fg) 0.8 c h);
                 }

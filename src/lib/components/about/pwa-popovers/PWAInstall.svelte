@@ -105,6 +105,7 @@
 
         div {
             color: var(--fg);
+            background: var(--blackest);
             background: oklch(from var(--clr-black) 0.1 c h);
             padding-block-start: 2.5rem;
 
