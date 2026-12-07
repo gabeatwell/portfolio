@@ -95,7 +95,6 @@
                         <div class="bento-icons">
                             <svg
                                 xmlns="http://www.w3.org/2000/svg"
-                                fill="oklch(from var(--clr-blue-500) .5 c h)"
                                 viewBox="0 0 256 256"
                                 class="contact-bubble"
                                 ><path
@@ -164,7 +163,6 @@
                             <div class="bento-icons">
                                 <svg
                                     xmlns="http://www.w3.org/2000/svg"
-                                    fill="oklch(from var(--accent) .6 c h)"
                                     viewBox="0 0 256 256"
                                     class="lightbulb"
                                     ><path
@@ -375,7 +373,9 @@
                     --radius: 0.15rem;
                     inline-size: 100%;
                     background-color: var(--bg);
-                    background-color: oklch(from var(--bg) 0.17 c h);
+                    @supports (color: oklch(from red 0 0 0)) {
+                        background-color: oklch(from var(--bg) 0.17 c h)
+                    }
                     text-decoration: none;
                     display: flex;
                     flex-direction: column;
@@ -411,6 +411,10 @@
                         & .contact-bubble {
                             inline-size: clamp(9.5em, 15vw, 15em);
                             block-size: clamp(9.5em, 15vw, 15em);
+                            fill: var(--clr-blue-500);
+                            @supports (color: oklch(from red 0 0 0)) {
+                                fill: oklch(from var(--clr-blue-500) 0.5 c h);
+                            }
                         }
 
                         & .suitcase {
@@ -422,6 +426,10 @@
                             transform: scaleY(1.9);
                             inline-size: clamp(9.5em, 15vw, 15em);
                             block-size: clamp(9.5em, 15vw, 15em);
+                            fill: var(--accent);
+                            @supports (color: oklch(from red 0 0 0)) {
+                                fill: oklch(from var(--accent) 0.6 c h);
+                            }
 
                             @media (width <= 990px) {
                                 transform: scaleY(1.5);
@@ -473,7 +481,9 @@
                         inline-size: fit-content;
                         margin-inline: auto;
                         pointer-events: none;
-                        color: oklch(from var(--fg) 0.84 c h);
+                        @supports (color: oklch(from red 0 0 0)) {
+                            color: oklch(from var(--fg) 0.84 c h)
+                        }
 
                         &:nth-child(2) {
                             margin-top: 0.5em;
@@ -484,7 +494,9 @@
                         font-family: var(--bronova);
                         font-size: clamp(var(--sm), 1.25vw, var(--h6));
                         font-weight: 300;
-                        color: oklch(from var(--fg) 0.66 c h);
+                        @supports (color: oklch(from red 0 0 0)) {
+                            color: oklch(from var(--fg) 0.66 c h)
+                        }
                         text-align: center;
                         padding-inline: 0.75em;
                         margin-bottom: 0;

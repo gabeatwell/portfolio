@@ -199,7 +199,9 @@
                 position: absolute;
                 inset: 0;
                 background: var(--bg);
-                background: oklch(from var(--bg) 0.57 c h);
+                @supports (color: oklch(from red 0 0 0)) {
+                    background: oklch(from var(--bg) 0.57 c h)
+                }
                 clip-path: polygon(
                     0 40px,
                     40px 0,

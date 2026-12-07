@@ -65,7 +65,9 @@
             font-size: clamp(4rem, 10vw, 15rem);
             letter-spacing: 0px;
             z-index: 1;
-            color: oklch(from var(--clr-black) 0.1 c h);
+            @supports (color: oklch(from red 0 0 0)) {
+                color: oklch(from var(--clr-black) 0.1 c h)
+            }
             text-shadow:
                 0 0 1px var(--clr-dark-500),
                 -2px -2px 0 var(--clr-light-500),

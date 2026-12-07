@@ -250,7 +250,9 @@
                     border-radius: var(--radius);
                     align-self: flex-start;
                     position: relative;
-                    color: oklch(from var(--bg) 0.75 c h);
+                    @supports (color: oklch(from red 0 0 0)) {
+                        color: oklch(from var(--bg) 0.75 c h)
+                    }
                     transition: color 0.3s ease;
 
                     @media (width <= 500px) {
@@ -318,7 +320,9 @@
                     }
 
                     &:placeholder-shown:user-invalid {
-                        border-color: oklch(from var(--fg) 0.3 c h);
+                        @supports (color: oklch(from red 0 0 0)) {
+                            border-color: oklch(from var(--fg) 0.3 c h)
+                        }
                         box-shadow: none;
                         background-color: transparent;
                         animation: none;

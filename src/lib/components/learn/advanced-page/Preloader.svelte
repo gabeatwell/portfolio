@@ -50,7 +50,9 @@
         transform: translateZ(0);
         isolation: isolate;
         background: var(--bg);
-        background: oklch(from var(--bg) 0.3 c h);
+        @supports (color: oklch(from red 0 0 0)) {
+            background: oklch(from var(--bg) 0.3 c h)
+        }
 
         & .preloader-line {
             --clr-light-500-fade: oklch(from var(--clr-light-500) l c h / 0.82);

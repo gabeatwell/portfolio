@@ -54,7 +54,9 @@
             text-shadow: 0 0 5px 3px var(--clr-gray-500-fade);
             mix-blend-mode: difference;
             letter-spacing: -1px;
-            color: oklch(from var(--bg) 0.7 c h);
+            @supports (color: oklch(from red 0 0 0)) {
+                color: oklch(from var(--bg) 0.7 c h)
+            }
             text-shadow:
                 0 0 1px var(--clr-dark-500),
                 -3px -3px 0 oklch(from var(--clr-dark-500) 0.07 c h),

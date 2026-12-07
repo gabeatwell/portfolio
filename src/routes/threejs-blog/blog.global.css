@@ -1,6 +1,8 @@
 h1 {
     color: var(--fg);
-    color: oklch(from var(--bg) 0.7 c h);
+    @supports (color: oklch(from red 0 0 0)) {
+        color: oklch(from var(--bg) 0.7 c h);
+    }
 }
 h2 {
     font-family: var(--thunder);

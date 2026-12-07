@@ -100,7 +100,9 @@
         padding: var(--padding-button);
         color: var(--accent);
         background-color: var(--bg);
-        background-color: oklch(from var(--bg) 0.3 c h);
+        @supports (color: oklch(from red 0 0 0)) {
+            background-color: oklch(from var(--bg) 0.3 c h)
+        }
         font-family: var(--bronova);
         font-size: clamp(var(--h6), 1.5vw, var(--h3));
         font-weight: 600;

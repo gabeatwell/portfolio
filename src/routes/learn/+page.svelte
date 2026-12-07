@@ -87,11 +87,14 @@
     .learn-wrapper {
         padding-top: 7em;
         min-block-size: 100svh;
-        background: radial-gradient(
-            circle,
-            oklch(from var(--clr-dark-500) l c h / 0.7) 25%,
-            oklch(from var(--bg) l c h) 75%
-        );
+        background: var(--bg);
+        @supports (color: oklch(from red 0 0 0)) {
+            background: radial-gradient(
+                circle,
+                oklch(from var(--clr-dark-500) l c h / 0.7) 25%,
+                oklch(from var(--bg) l c h) 75%
+            );
+        }
 
         @media (width <= 768px) {
             padding-top: 5em;

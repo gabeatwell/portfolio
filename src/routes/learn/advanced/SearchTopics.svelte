@@ -134,7 +134,9 @@
             padding: 0 0 0 2em;
             font-size: clamp(1em, 2vw, 1.5rem);
             background-color: var(--bg);
-            background-color: oklch(from var(--bg) 0.2 c h);
+            @supports (color: oklch(from red 0 0 0)) {
+                background-color: oklch(from var(--bg) 0.2 c h)
+            }
 
             anchor-name: --search-input;
 
@@ -228,7 +230,9 @@
                     font-size: clamp(var(--sm), 0.8vw, var(--h5));
                     text-decoration: none;
                     color: var(--clr-light-500);
-                    color: oklch(from var(--bg) 0.75 c h);
+                    @supports (color: oklch(from red 0 0 0)) {
+                        color: oklch(from var(--bg) 0.75 c h)
+                    }
                     display: block;
                     padding: 0.5em 1em;
                     border-radius: 0.5em;

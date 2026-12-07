@@ -61,11 +61,21 @@
                 }
 
                 & .ring-track {
-                    stroke: oklch(from var(--clr-dark-500) 0.75 c h / 0.18);
+                    stroke: color-mix(
+                        in srgb,
+                        var(--clr-dark-500) 18%,
+                        transparent
+                    );
+                    @supports (color: oklch(from red 0 0 0)) {
+                        stroke: oklch(from var(--clr-dark-500) 0.75 c h / 0.18);
+                    }
                 }
 
                 & .ring-fill {
-                    stroke: oklch(from var(--fg) 0.8 c h);
+                    stroke: var(--fg);
+                    @supports (color: oklch(from red 0 0 0)) {
+                        stroke: oklch(from var(--fg) 0.8 c h);
+                    }
                     stroke-dasharray: 100;
                     stroke-dashoffset: calc(100 - var(--progress));
                 }
@@ -79,7 +89,9 @@
                 font-variant-numeric: tabular-nums;
                 line-height: 1;
                 letter-spacing: -0.02em;
-                color: oklch(from var(--fg) 0.79 c h);
+                @supports (color: oklch(from red 0 0 0)) {
+                    color: oklch(from var(--fg) 0.79 c h)
+                }
                 text-shadow:
                     0 0 1px var(--clr-light-500),
                     -2px -2px 0 oklch(from var(--clr-dark-500) 0.1 c h),
@@ -103,7 +115,9 @@
             font-size: clamp(var(--h6, 0.85rem), 3.5vw, var(--h4, 1.5rem));
             text-transform: uppercase;
             letter-spacing: 0.16em;
-            color: oklch(from var(--fg) 0.7 c h);
+            @supports (color: oklch(from red 0 0 0)) {
+                color: oklch(from var(--fg) 0.7 c h)
+            }
             opacity: 0.7;
         }
     }

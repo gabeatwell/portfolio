@@ -86,7 +86,9 @@
                     aspect-ratio: 1;
                     border-radius: 50%;
                     background: var(--clr-light-500-fade);
-                    background: oklch(from var(--clr-success-500) 0.35 c h / 1);
+                    @supports (color: oklch(from red 0 0 0)) {
+                        background: oklch(from var(--clr-success-500) 0.35 c h / 1)
+                    }
                     box-shadow: inset calc(var(--moon) * -0.2) 0 0
                         oklch(0% 0 0 / 0.25);
                     animation: counter-spin var(--duration) linear infinite;

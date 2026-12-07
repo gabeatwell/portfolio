@@ -49,7 +49,9 @@
 <style>
     .testimonial {
         background-color: var(--bg);
-        background-color: oklch(from var(--bg) 0.25 c h);
+        @supports (color: oklch(from red 0 0 0)) {
+            background-color: oklch(from var(--bg) 0.25 c h)
+        }
         border-radius: var(--radius);
         padding: calc(var(--space-md) + 0.8rem);
         position: relative;

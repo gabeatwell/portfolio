@@ -115,7 +115,9 @@
             overflow: clip;
             color: var(--fg);
             background: var(--blackest);
-            background: oklch(from var(--clr-black) 0.1 c h);
+            @supports (color: oklch(from red 0 0 0)) {
+                background: oklch(from var(--clr-black) 0.1 c h)
+            }
 
             @media (width <= 768px) {
                 inline-size: 95%;
@@ -164,7 +166,9 @@
         padding: 0.1em 0.2em;
         background: transparent;
         border: none;
-        color: oklch(from var(--clr-fail-500) 0.6 c h);
+        @supports (color: oklch(from red 0 0 0)) {
+            color: oklch(from var(--clr-fail-500) 0.6 c h)
+        }
         font-family: var(--bronova-bold);
         font-size: clamp(var(--h5), 1.5vw, var(--h3));
         font-weight: 700;

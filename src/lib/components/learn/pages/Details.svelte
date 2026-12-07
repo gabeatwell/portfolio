@@ -118,7 +118,9 @@
             }
 
             & .summary-text {
-                color: oklch(from var(--fg) 0.8 c h / 1);
+                @supports (color: oklch(from red 0 0 0)) {
+                    color: oklch(from var(--fg) 0.8 c h / 1)
+                }
                 font-family: var(--bronova-bold);
                 font-size: clamp(var(--sm), 0.55rem + 0.85vw, var(--h4));
                 flex: 1;

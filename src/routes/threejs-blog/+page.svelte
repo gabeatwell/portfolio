@@ -94,7 +94,9 @@
             font-family: var(--bronova);
             font-size: clamp(var(--sm), 1.15vw, var(--h5));
             font-weight: 400;
-            color: oklch(from var(--fg) l c h / 0.7);
+            @supports (color: oklch(from red 0 0 0)) {
+                color: oklch(from var(--fg) l c h / 0.7)
+            }
             padding-bottom: calc(var(--space-md) - 0.2em);
 
             &:empty {

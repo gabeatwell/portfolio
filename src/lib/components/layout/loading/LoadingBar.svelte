@@ -109,7 +109,9 @@
             & .percentage {
                 font-size: clamp(var(--h5), 4.2vw, var(--h2));
                 font-variant-numeric: tabular-nums;
-                color: oklch(from var(--fg) 0.79 c h);
+                @supports (color: oklch(from red 0 0 0)) {
+                    color: oklch(from var(--fg) 0.79 c h)
+                }
                 text-shadow:
                     0 0 1px var(--clr-light-500),
                     -2px -2px 0 oklch(from var(--clr-dark-500) 0.1 c h),
@@ -137,7 +139,9 @@
             block-size: 3.7em;
             border-radius: 0.3rem;
             background: var(--clr-dark-500);
-            background: oklch(from var(--clr-dark-500) 0.75 c h / 0.18);
+            @supports (color: oklch(from red 0 0 0)) {
+                background: oklch(from var(--clr-dark-500) 0.75 c h / 0.18)
+            }
             overflow: hidden;
             position: relative;
 
@@ -160,7 +164,9 @@
                     position: absolute;
                     inset: 0;
                     background-color: var(--bg);
-                    background-color: oklch(from var(--bg) 0.35 c h);
+                    @supports (color: oklch(from red 0 0 0)) {
+                        background-color: oklch(from var(--bg) 0.35 c h)
+                    }
                     border: 2px solid oklch(from var(--fg) 0.8 c h);
                 }
             }

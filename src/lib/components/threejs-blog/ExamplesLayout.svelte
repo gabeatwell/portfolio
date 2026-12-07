@@ -94,8 +94,12 @@
         left: 25%;
         transform: translateX(-50%);
         background-color: var(--blackest);
-        background-color: oklch(from var(--clr-black) 0.05 c h);
-        color: oklch(from var(--fg) 0.9 c h);
+        @supports (color: oklch(from red 0 0 0)) {
+            background-color: oklch(from var(--clr-black) 0.05 c h)
+        }
+        @supports (color: oklch(from red 0 0 0)) {
+            color: oklch(from var(--fg) 0.9 c h)
+        }
         font-weight: 700;
         z-index: 99;
         touch-action: auto;
@@ -121,7 +125,9 @@
         top: 0;
         left: 0;
         background-color: var(--blackest);
-        background-color: oklch(from var(--clr-black) 0.05 c h);
+        @supports (color: oklch(from red 0 0 0)) {
+            background-color: oklch(from var(--clr-black) 0.05 c h)
+        }
 
         @media (width <= 500px) {
             overflow-y: auto;

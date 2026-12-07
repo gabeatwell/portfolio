@@ -143,7 +143,9 @@
         border-radius: var(--radius);
         box-shadow: 0 0 2px oklch(from var(--clr-light-500) 0.5 c h);
         background: var(--bg);
-        background: oklch(from var(--bg) l c h / 0.6);
+        @supports (color: oklch(from red 0 0 0)) {
+            background: oklch(from var(--bg) l c h / 0.6)
+        }
 
         & .nav-main {
             display: flex;

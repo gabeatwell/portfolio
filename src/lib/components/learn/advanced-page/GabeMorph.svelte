@@ -115,7 +115,9 @@
                     stroke: var(--clr-blue-500-fade);
                 }
                 &:nth-child(2) {
-                    stroke: oklch(from var(--clr-blue-500) l c h / 0.95);
+                    @supports (color: oklch(from red 0 0 0)) {
+                        stroke: oklch(from var(--clr-blue-500) l c h / 0.95)
+                    }
                 }
                 &:nth-child(3) {
                     stroke: var(--clr-warning-500);

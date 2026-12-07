@@ -36,7 +36,9 @@
     padding: 0;
     line-height: 1.5;
     color: var(--fg);
-    color: oklch(from var(--fg) 0.8 c h);
+    @supports (color: oklch(from red 0 0 0)) {
+        color: oklch(from var(--fg) 0.8 c h);
+    }
     font-size: clamp(1rem, 1.25vw, 1.75rem);
     font-weight: 300;
     margin-block: 1rem;
@@ -94,7 +96,9 @@
 .gsap h3 {
     font-family: var(--bronova-bold);
     font-size: clamp(1.25rem, 1.75vw, 2rem);
-    color: oklch(from var(--bg) 0.9 c h);
+    @supports (color: oklch(from red 0 0 0)) {
+        color: oklch(from var(--bg) 0.9 c h);
+    }
     letter-spacing: -1px;
     margin-block: 2rem;
     text-shadow: 0 0 3px var(--dark-gray);

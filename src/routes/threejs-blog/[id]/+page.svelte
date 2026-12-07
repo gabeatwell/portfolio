@@ -106,7 +106,9 @@
 
         & :global(pre code) {
             background: var(--blackest);
-            background: oklch(from var(--clr-black) 0.05 c h);
+            @supports (color: oklch(from red 0 0 0)) {
+                background: oklch(from var(--clr-black) 0.05 c h)
+            }
             border: 1px solid var(--fg);
             color: var(--fg);
             font-family: var(--mono);
@@ -133,7 +135,9 @@
     .go-back {
         text-shadow: none;
         text-decoration: none;
-        color: oklch(from var(--bg) 0.7 c h);
+        @supports (color: oklch(from red 0 0 0)) {
+            color: oklch(from var(--bg) 0.7 c h)
+        }
         font-family: var(--bronova);
         font-size: clamp(var(--sm), 1.52vw, var(--h2));
         font-weight: 500;
@@ -196,7 +200,9 @@
             }
 
             & .date {
-                color: oklch(from var(--fg) 0.9 c h);
+                @supports (color: oklch(from red 0 0 0)) {
+                    color: oklch(from var(--fg) 0.9 c h)
+                }
                 font-family: var(--mono);
                 font-size: clamp(var(--xs), 1.25vw, var(--h4));
                 font-weight: 500;
