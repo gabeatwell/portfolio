@@ -43,6 +43,7 @@
             & .success-content {
                 inline-size: var(--100);
                 padding: clamp(var(--space-xl), 5vw, var(--space-xxxl));
+                padding-block-start: 0;
                 margin-inline: auto;
                 margin-top: var(--5);
                 text-align: center;
@@ -61,18 +62,22 @@
             & .success-results {
                 padding-top: 3em;
 
+                @media (width <=768px) {
+                    padding-top: 0;
+                }
+
                 & .thank-you {
                     font-size: clamp(var(--sm), 1.5vw, var(--h4));
                     font-weight: 500;
                     margin: 0.5em 0;
-                    color: var(--clr-blue-500);
+                    color: var(--fg);
                 }
 
                 & .subheading {
                     font-size: clamp(var(--xs), 1.2vw, var(--h6));
                     font-weight: 200;
                     margin: 0.5em 0 -0.5rem 0;
-                    color: var(--clr-gray-500-fade);
+                    color: var(--fg);
                 }
             }
         }

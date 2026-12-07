@@ -251,7 +251,7 @@
                     align-self: flex-start;
                     position: relative;
                     @supports (color: oklch(from red 0 0 0)) {
-                        color: oklch(from var(--bg) 0.75 c h)
+                        color: oklch(from var(--bg) 0.75 c h);
                     }
                     transition: color 0.3s ease;
 
@@ -284,7 +284,7 @@
                     border: 3px solid oklch(from var(--bg) 0.8 c h);
                     border-radius: var(--radius);
                     caret-color: var(--sky);
-                    color: var(--clr-light-500);
+                    color: var(--fg);
                     font-size: clamp(var(--sm), 1.75vw, var(--h5));
                     outline: none;
                     margin-inline: none;
@@ -321,7 +321,7 @@
 
                     &:placeholder-shown:user-invalid {
                         @supports (color: oklch(from red 0 0 0)) {
-                            border-color: oklch(from var(--fg) 0.3 c h)
+                            border-color: oklch(from var(--fg) 0.3 c h);
                         }
                         box-shadow: none;
                         background-color: transparent;
