@@ -374,7 +374,7 @@
                     inline-size: 100%;
                     background-color: var(--bg);
                     @supports (color: oklch(from red 0 0 0)) {
-                        background-color: oklch(from var(--bg) 0.17 c h)
+                        background-color: oklch(from var(--bg) 0.17 c h);
                     }
                     text-decoration: none;
                     display: flex;
@@ -482,7 +482,7 @@
                         margin-inline: auto;
                         pointer-events: none;
                         @supports (color: oklch(from red 0 0 0)) {
-                            color: oklch(from var(--fg) 0.84 c h)
+                            color: oklch(from var(--fg) 0.84 c h);
                         }
 
                         &:nth-child(2) {
@@ -495,7 +495,7 @@
                         font-size: clamp(var(--sm), 1.25vw, var(--h6));
                         font-weight: 300;
                         @supports (color: oklch(from red 0 0 0)) {
-                            color: oklch(from var(--fg) 0.66 c h)
+                            color: oklch(from var(--fg) 0.66 c h);
                         }
                         text-align: center;
                         padding-inline: 0.75em;
@@ -540,10 +540,10 @@
                         text-transform: uppercase;
                         letter-spacing: 1px;
                         font-size: var(--sm);
-                        color: var(--clr-light-500);
+                        color: var(--fg);
                         text-decoration: none;
                         padding: 0.75em 1.5em;
-                        border: 2px solid var(--clr-light-500);
+                        border: 2px solid var(--fg);
                         border-radius: var(--radius);
                         transition:
                             background-color 0.25s ease-out,
