@@ -25,19 +25,6 @@
         "fit": "contain"
     },
     {
-        "id": "grocery-list",
-        "description": "react",
-        "img": {
-            "src": "/projects/grocery-list/grocery-list.webp",
-            "srcset": "/projects/grocery-list/grocery-list-400w.webp 400w, /projects/grocery-list/grocery-list-800w.webp 800w",
-            "sizes": "(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 403px"
-        },
-        "index": 2,
-        "summary": "A grocery list app that allows users to add, remove, and edit items. I used react to build this and it features a simple and intuitive interface.",
-        "title": "grocery list",
-        "url": "https://legit-shopping-list.vercel.app/"
-    },
-    {
         "id": "kiln-coffee",
         "description": "three.js",
         "img": {
@@ -45,7 +32,7 @@
             "srcset": "/projects/kiln-coffee/kiln-coffee-400w.webp 400w, /projects/kiln-coffee/kiln-coffee-800w.webp 800w",
             "sizes": "(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 403px"
         },
-        "index": 6,
+        "index": 2,
         "summary": "A fake coffee brand i made up. It is used with typescript.",
         "title": "kiln coffee",
         "url": "https://kiln-coffee-ten.vercel.app/"
