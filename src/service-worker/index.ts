@@ -66,6 +66,32 @@ const CDN_IMAGES = [
     'tunnel.webp',
     'volume.webp',
     'wavy-lines.webp',
+    '3d-skull.webp',
+    'adrienne.webp',
+    'animations-gif.webp',
+    'blender-logo.webp',
+    'blender-sculpting.webp',
+    'blender-unwrap.webp',
+    'busybatleopard-400w.webp',
+    'busybatleopard-800w.webp',
+    'busybatleopard.webp',
+    'butterfly.avif',
+    'canvas.webp',
+    'chairs.avif',
+    'cube.webp',
+    'magazine-face.avif',
+    'mountains.avif',
+    'octogon.webp',
+    'raycaster.webp',
+    'responsive_web_design.webp',
+    'robot-model.webp',
+    'steer.avif',
+    'threejs-logo.webp',
+    'threejs-main-logo.webp',
+    'threejs-postprocessing.svg',
+    'webgl-shapes.webp',
+    'webgl-workflow.webp',
+    'woman-model.avif',
 ].map((file) => `${CDN_BASE}${file}`);
 const CACHEABLE_ASSETS = ASSETS.filter(
     (asset) => !asset.endsWith('/.gitkeep') && !asset.endsWith('/.DS_Store'),
@@ -325,9 +351,26 @@ sw.addEventListener('fetch', (event: FetchEvent) => {
         }
 
         // ---------- Non-navigation requests ----------
-        // keep the original dormant behavior when JS is inactive
+        // images: cache-first, whether or not the heartbeat has arrived yet
+        if (/\.(?:png|jpe?g|webp|avif|gif|svg|ico)$/i.test(url.pathname)) {
+            const cached = await cache.match(event.request, {
+                ignoreVary: true,
+            });
+            if (cached) return cached;
+
+            const response = await fetch(event.request);
+            // only add new entries while JS is known to be running
+            if (jsActive && (response.ok || response.type === 'opaque')) {
+                event.waitUntil(cache.put(event.request, response.clone()));
+            }
+            return response;
+        }
+
         if (!jsActive) {
-            event.waitUntil(retireIfAbandoned().catch(() => {}));
+            // never wipe the caches while the browser knows it's offline
+            if (navigator.onLine) {
+                event.waitUntil(retireIfAbandoned().catch(() => {}));
+            }
             return fetch(event.request);
         }
 
