@@ -145,7 +145,7 @@
             anchor-name: --welcome-title;
 
             & .skip-hint {
-                color: var(--clr-dark-500);
+                color: var(--clr-black);
                 font-family: var(--thunder);
                 font-size: clamp(var(--h5), 2.3vw, var(--h4));
                 font-weight: 200;
