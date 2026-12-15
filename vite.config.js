@@ -130,8 +130,9 @@ export default defineConfig({
     ],
     server: {
         port: 5173,
-        host: 'localhost',
         open: true,
+        host: true,
+        hmr: { host: '192.168.0.80' },
     },
     build: {
         sourcemap: true,
