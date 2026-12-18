@@ -33,7 +33,7 @@
             "sizes": "(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 403px"
         },
         "index": 2,
-        "summary": "A fake coffee brand i made up. It is used with typescript.",
+        "summary": "A coffee brand i made up using three.js, typescript, and modern css techniques.",
         "title": "kiln coffee",
         "url": "https://kiln-coffee-ten.vercel.app/"
     },
@@ -44,7 +44,7 @@
             "src": "/projects/chatski/chatski.webp"
         },
         "index": 3,
-        "summary": "This is a chat app I built with Go and with websockets. I added a manifest.json and turned it into a progressive web app.",
+        "summary": "This is a chat app I built with Go and websockets. I added a manifest.json and turned it into a progressive web app.",
         "title": "chatski",
         "url": "https://chatski.duckdns.org"
     },
