@@ -87,6 +87,7 @@
                                 srcset={project.img.srcset}
                                 sizes={project.img.sizes ?? '180px'}
                                 alt={project.title}
+                                data-dark={project.dark ? '' : undefined}
                                 loading="lazy"
                             />
                         </div>
@@ -320,6 +321,7 @@
             }
 
             & .project-img-wrap {
+                position: relative;
                 aspect-ratio: 5 / 4;
                 overflow: hidden;
                 border-radius: calc(var(--radius) - 2px);
@@ -386,5 +388,16 @@
 
             margin-block-start: var(--panel-offset, 1em);
         }
+    }
+
+    :global(html[data-theme='dark'])
+        .project-img-wrap:has(img[data-dark])::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        border: 1px solid
+            color-mix(in oklch, var(--clr-light-500) 50%, transparent);
+        pointer-events: none;
     }
 </style>
