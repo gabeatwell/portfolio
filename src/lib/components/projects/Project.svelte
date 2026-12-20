@@ -213,7 +213,7 @@
                 padding: 0.2vw;
                 position: relative;
                 margin: 0;
-                object-fit: cover;
+                object-fit: fill;
 
                 anchor-name: --project-image;
 

@@ -378,7 +378,7 @@
                 font-size: clamp(var(--sm), 2vw, var(--h4));
                 font-weight: 700;
                 @supports (color: oklch(from red 0 0 0)) {
-                    color: oklch(from var(--fg) 0.9 c h)
+                    color: oklch(from var(--fg) 0.9 c h);
                 }
                 margin-bottom: -0.2em;
                 text-transform: lowercase;
@@ -390,7 +390,7 @@
                 font-size: clamp(var(--sm), 1.25vw, var(--h5));
                 font-weight: 600;
                 @supports (color: oklch(from red 0 0 0)) {
-                    color: oklch(from var(--fg) 0.9 c h)
+                    color: oklch(from var(--fg) 0.9 c h);
                 }
                 margin-bottom: 0.5rem;
                 text-transform: lowercase;
@@ -401,7 +401,7 @@
         & .total-contributions {
             font-size: clamp(var(--xs), 1.25vw, var(--sm));
             @supports (color: oklch(from red 0 0 0)) {
-                color: oklch(from var(--fg) 0.7 c h)
+                color: oklch(from var(--fg) 0.7 c h);
             }
             opacity: 0.7;
             margin: 0;
@@ -564,35 +564,45 @@
 
                         &.none {
                             @supports (color: oklch(from red 0 0 0)) {
-                                fill: oklch(from var(--clr-dark-500) 0.3 c h)
+                                fill: oklch(from var(--clr-dark-500) 0.3 c h);
                             }
+                            stroke: oklch(from var(--clr-light-500) 0.6 c h);
+                            stroke-width: 1px;
                         }
 
                         &.low {
                             fill: #0e4429;
                             @supports (color: oklch(from red 0 0 0)) {
-                                fill: oklch(from var(--clr-success-500) 0.23 c h)
+                                fill: oklch(
+                                    from var(--clr-success-500) 0.23 c h
+                                );
                             }
                         }
 
                         &.medium {
                             fill: #006d32;
                             @supports (color: oklch(from red 0 0 0)) {
-                                fill: oklch(from var(--clr-success-500) 0.4 c h)
+                                fill: oklch(
+                                    from var(--clr-success-500) 0.4 c h
+                                );
                             }
                         }
 
                         &.high {
                             fill: #26a641;
                             @supports (color: oklch(from red 0 0 0)) {
-                                fill: oklch(from var(--clr-success-500) 0.6 c h)
+                                fill: oklch(
+                                    from var(--clr-success-500) 0.6 c h
+                                );
                             }
                         }
 
                         &.very-high {
                             fill: #39d353;
                             @supports (color: oklch(from red 0 0 0)) {
-                                fill: oklch(from var(--clr-success-500) 0.8 c h)
+                                fill: oklch(
+                                    from var(--clr-success-500) 0.8 c h
+                                );
                             }
                         }
 
@@ -631,6 +641,8 @@
                             background-color: oklch(
                                 from var(--clr-dark-500) 0.3 c h
                             );
+                            stroke: oklch(from var(--clr-light-500) 0.6 c h);
+                            stroke-width: 1px;
                         }
 
                         &.low {
