@@ -78,5 +78,19 @@
         "title": "e-commerce product page",
         "dark": false,
         "url": "https://fake-store-products.vercel.app"
+    },
+    {
+        "id": "high-tide",
+        "description": "html/css/ts - three.js",
+        "img": {
+            "src": "/projects/high-tide/high-tide.webp",
+            "srcset": "/projects/high-tide/high-tide-400w.webp 400w, /projects/high-tide/high-tide-800w.webp 800w",
+            "sizes": "(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 455px"
+        },
+        "index": 6,
+        "summary": "A watch brand that I made up. It uses three js.",
+        "title": "HighTide",
+        "dark": true,
+        "url": "https://high-tide-watches.vercel.app"
     }
 ]
