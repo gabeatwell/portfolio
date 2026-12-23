@@ -83,7 +83,7 @@
         </div>
     </section>
 
-    <section class="bevel-border">
+    <section class="projects-wrapper">
         {#each projects as project (project.index)}
             {@const t = getTestimonialForProject(project.index)}
 
@@ -181,17 +181,19 @@
             oklch(from var(--bg) l c h) 75%
         );*/
 
-        & .bevel-border {
+        & .projects-wrapper {
             position: relative;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
-            place-items: center;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            column-gap: 1.5rem;
             padding: 2rem;
             margin: 0;
 
             @media (width <= 500px) {
                 padding: 2em 0;
-                grid-template-columns: 1fr;
+                column-gap: 0.75rem;
             }
 
             &:before {
@@ -200,7 +202,7 @@
                 inset: 0;
                 background: var(--bg);
                 @supports (color: oklch(from red 0 0 0)) {
-                    background: oklch(from var(--bg) 0.57 c h)
+                    background: oklch(from var(--bg) 0.57 c h);
                 }
                 clip-path: polygon(
                     0 40px,
@@ -225,6 +227,8 @@
             }
 
             & .wholeProject {
+                flex: 0 0 500px;
+                max-inline-size: 100%;
                 display: flex;
                 flex-direction: column;
                 justify-content: center;
