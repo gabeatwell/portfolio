@@ -34,6 +34,7 @@
 
 <style>
     .projects-grid {
+        --card-min: 300px;
         display: flex;
         flex-wrap: wrap;
         justify-content: center;
@@ -44,23 +45,27 @@
             margin-bottom: 3em;
         }
 
-        /* desktop row centering */
-        @media (width >= 1100px) {
-            & .project-card {
-                flex-basis: calc(25% - 0.1rem);
-            }
-        }
-
         & .project-card {
-            flex: 0 1 250ps;
+            flex: 0 1 var(--card-min);
+
+            min-inline-size: 0;
+            max-inline-size: 100%;
 
             display: block;
             position: relative;
             overflow: clip;
 
+            /* desktop row centering */
+            @media (width >= 1100px) {
+                flex-basis: calc(33.333% - 0.1rem);
+            }
+            @media (width <= 500px) {
+                flex-basis: 100%;
+            }
+
             & img {
-                width: 100%;
-                height: 100%;
+                inline-size: 100%;
+                block-size: 100%;
                 object-fit: cover;
                 display: block;
                 border: 1px solid var(--clr-light-500);
