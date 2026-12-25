@@ -34,8 +34,9 @@
 
 <style>
     .projects-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
         gap: 0.2rem 0.1rem;
 
         @media (width <= 500px) {
@@ -45,17 +46,14 @@
 
         /* desktop row centering */
         @media (width >= 1100px) {
-            grid-template-columns: repeat(4, 1fr);
-
-            & .project-card:nth-child(5) {
-                grid-column: 2;
-            }
-            & .project-card:nth-child(6) {
-                grid-column: 3;
+            & .project-card {
+                flex-basis: calc(25% - 0.1rem);
             }
         }
 
         & .project-card {
+            flex: 0 1 250ps;
+
             display: block;
             position: relative;
             overflow: clip;
