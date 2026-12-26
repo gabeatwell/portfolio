@@ -85,7 +85,7 @@
 
 <style>
     .learn-wrapper {
-        padding-top: 7em;
+        padding-top: max(var(--nav-height), 7em);
         min-block-size: 100svh;
         background: var(--bg);
         @supports (color: oklch(from red 0 0 0)) {
@@ -97,7 +97,7 @@
         }
 
         @media (width <= 768px) {
-            padding-top: 5em;
+            padding-top: max(var(--nav-height), 5em);
         }
 
         & .topic-links {

@@ -108,7 +108,7 @@
         align-items: center;
         justify-content: center;
         text-align: center;
-        padding: 5rem 0 0 0;
+        padding: max(var(--nav-height), 5rem) 0 0 0;
         margin-top: 1.75em;
         font-size: clamp(var(--h6), 4vw, var(--h1));
         background-color: transparent;

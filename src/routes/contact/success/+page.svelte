@@ -37,7 +37,7 @@
 
         .success-wrapper {
             min-block-size: 70vh;
-            padding-top: var(--space-xxl);
+            padding-top: max(var(--nav-height), var(--space-xxl));
             background-color: transparent;
 
             & .success-content {

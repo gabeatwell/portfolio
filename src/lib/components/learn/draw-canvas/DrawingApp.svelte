@@ -239,13 +239,13 @@
 
         max-inline-size: 100vw;
         max-block-size: 100vh;
-        margin-top: 6.5em;
+        margin-top: max(var(--nav-height), 6.5em);
 
         inline-size: 100%;
         block-size: 100%;
 
         @media (width <= 768px) {
-            margin-top: 4em;
+            margin-top: max(var(--nav-height), 4em);
             border: 1px solid var(--clr-light-500-fade);
         }
 

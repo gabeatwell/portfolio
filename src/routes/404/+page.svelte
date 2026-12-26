@@ -41,7 +41,7 @@
 
         & .error {
             inline-size: 100%;
-            margin-top: clamp(5em, 5vh, 10em);
+            margin-top: max(var(--nav-height), clamp(5em, 5vh, 10em));
 
             display: flex;
             flex-direction: column;

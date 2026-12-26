@@ -84,12 +84,14 @@
 <style>
     .blog-post {
         max-inline-size: 60vw;
-        margin: 5em auto;
+        margin-block-start: max(var(--nav-height), 5em);
+        margin-inline: auto;
         padding: calc(var(--space-md) + 1rem);
 
         @media (width <= 768px) {
             max-inline-size: 100vw;
-            margin: 2em auto;
+            margin-block-start: calc(var(--nav-height) + 2em);
+            margin-inline: auto;
         }
     }
 
@@ -107,7 +109,7 @@
         & :global(pre code) {
             background: var(--blackest);
             @supports (color: oklch(from red 0 0 0)) {
-                background: oklch(from var(--clr-black) 0.05 c h)
+                background: oklch(from var(--clr-black) 0.05 c h);
             }
             border: 1px solid var(--fg);
             color: var(--fg);
@@ -136,7 +138,7 @@
         text-shadow: none;
         text-decoration: none;
         @supports (color: oklch(from red 0 0 0)) {
-            color: oklch(from var(--bg) 0.7 c h)
+            color: oklch(from var(--bg) 0.7 c h);
         }
         font-family: var(--bronova);
         font-size: clamp(var(--sm), 1.52vw, var(--h2));
@@ -201,7 +203,7 @@
 
             & .date {
                 @supports (color: oklch(from red 0 0 0)) {
-                    color: oklch(from var(--fg) 0.9 c h)
+                    color: oklch(from var(--fg) 0.9 c h);
                 }
                 font-family: var(--mono);
                 font-size: clamp(var(--xs), 1.25vw, var(--h4));

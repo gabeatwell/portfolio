@@ -48,6 +48,24 @@
             lenis.destroy();
         };
     });
+
+    // true nav height
+    $effect(() => {
+        if (!browser) return;
+        const nav = document.querySelector<HTMLElement>('nav.navigation');
+        if (!nav) return;
+
+        const setHeight = () =>
+            document.documentElement.style.setProperty(
+                '--nav-height',
+                `${nav.getBoundingClientRect().height}px`,
+            );
+
+        setHeight();
+        const ro = new ResizeObserver(setHeight);
+        ro.observe(nav);
+        return () => ro.disconnect();
+    });
 </script>
 
 <svelte:head><meta name="color-scheme" content="light dark" /></svelte:head>

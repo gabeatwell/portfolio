@@ -211,7 +211,7 @@
         gap: 1rem;
 
         padding-inline: 1rem;
-        padding-block-start: calc(var(--nav-height, 4rem) + 1rem);
+        padding-block-start: calc(var(--nav-height) + 1rem);
 
         @media (width <= 990px) {
             flex-direction: column;

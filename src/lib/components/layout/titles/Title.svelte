@@ -124,7 +124,7 @@
             --title-space-text: min(4.5em, 25svw);
             --title-space-image: min(14.5em, 25svw);
             --title-space-default: var(--title-space-text);
-            padding-top: var(--title-space-default);
+            padding-top: max(var(--nav-height, --title-space-default));
 
             @media (width <= 768px) {
                 padding-top: 1em;
@@ -151,7 +151,7 @@
             }
 
             @media (width <= 768px) {
-                margin-top: 5em;
+                margin-top: max(--nav-height, 5em);
             }
         }
 

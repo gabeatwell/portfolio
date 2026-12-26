@@ -143,7 +143,7 @@
     }
 
     .table-and-logo {
-        padding-top: 5em;
+        padding-top: max(var(--nav-height), 5em);
         inline-size: fit-content;
         margin-inline: auto;
 
