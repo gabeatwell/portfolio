@@ -3,11 +3,12 @@
     "compilerOptions": {
         "paths": {
             "#lib/*": ["./src/lib/*"],
-            "#routes/*": ["./src/routes/*"]
+            "#routes/*": ["./src/routes/*"],
         },
+        "allowArbitraryExtensions": true,
         "strict": true,
-        "lib": ["DOM", "DOM.Iterable", "ES2022"]
+        "lib": ["DOM", "DOM.Iterable", "ES2022"],
     },
     "include": ["src"],
-    "exclude": ["src/service-worker.ts", "src/service-worker"]
+    "exclude": ["src/service-worker.ts", "src/service-worker"],
 }
