@@ -11,15 +11,22 @@
     keywords="three.js blog, three.js tutorial, web development, gabe atwell blog, gabe three.js blog"
 />
 
-<h2 class="blog-title">
-    Learn <span style="view-transition-name: three-heading;">Three.js</span>
-</h2>
+<header class="blog-header">
+    <h2 class="blog-title">
+        Learn <span style="view-transition-name: three-heading;">Three.js</span>
+    </h2>
 
-<aside class="examples-link">
-    <a href="/threejs-blog/three-components">
-        <h2 class="examples">examples</h2>
-    </a>
-</aside>
+    <aside class="pdf-link">
+        <a href="/threejayess/threejs-pdf.pdf" target="_blank">
+            <h2 class="pdf">how-to pdf</h2>
+        </a>
+    </aside>
+    <aside class="examples-link">
+        <a href="/threejs-blog/three-components">
+            <h2 class="examples">examples</h2>
+        </a>
+    </aside>
+</header>
 
 <div class="post-grid">
     {#each posts as post, index (post.id)}
@@ -95,7 +102,7 @@
             font-size: clamp(var(--sm), 1.15vw, var(--h5));
             font-weight: 400;
             @supports (color: oklch(from red 0 0 0)) {
-                color: oklch(from var(--fg) l c h / 0.7)
+                color: oklch(from var(--fg) l c h / 0.7);
             }
             padding-bottom: calc(var(--space-md) - 0.2em);
 
@@ -108,40 +115,6 @@
             max-width: 100%;
             height: auto;
             border-radius: 8px;
-        }
-    }
-
-    .blog-title {
-        --clr-dark-500-fade: oklch(from var(--bg) 0.6 c h);
-        --clr-blue-500-fade: color-mix(
-            in oklch,
-            var(--darkest-blue) 99%,
-            transparent 1%
-        );
-        margin-top: 2em;
-        font-family: var(--ultra);
-        font-size: clamp(var(--h3), 5vw, var(--lg));
-        font-weight: 500;
-        letter-spacing: -0.0075em;
-        color: var(--clr-dark-500);
-        text-shadow:
-            0 0 1px var(--clr-light-500),
-            -3px -3px 0 var(--clr-dark-500-fade),
-            3px -3px 0 var(--clr-dark-500-fade),
-            -3px 3px 0 var(--clr-dark-500-fade),
-            3px 3px 0 var(--clr-dark-500-fade),
-            -3px 0 0 var(--clr-dark-500-fade),
-            3px 0 0 var(--clr-dark-500-fade),
-            0 -3px 0 var(--clr-dark-500-fade),
-            0 3px 0 var(--clr-dark-500-fade);
-        margin-top: 1.75em;
-        padding: 0;
-
-        @media (width <= 980px) {
-            margin-top: 2.2em;
-        }
-        @media (width <= 800px) {
-            margin-top: 3em;
         }
     }
 
@@ -231,79 +204,141 @@
         }
     }
 
-    .examples-link {
-        block-size: fit-content;
-        inline-size: 30vw;
-        position: absolute;
-        top: 9em;
-        right: 1em;
+    .blog-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-around;
+        gap: 1rem;
 
-        &:active {
-            scale: var(--press-scale);
+        padding-inline: 1rem;
+        padding-block-start: calc(var(--nav-height, 4rem) + 1rem);
+
+        @media (width <= 990px) {
+            flex-direction: column;
+            align-items: center;
+            gap: 0;
+            padding-inline: 0;
         }
 
-        @media (width <= 1350px) {
-            top: 8.5em;
-        }
-
-        @media (width <= 1200px) {
-            top: 6em;
-        }
-
-        @media (width <= 1100px) {
-            top: 6.6em;
-        }
-
-        @media (width <= 950px) {
-            top: 7em;
-            right: -1em;
-        }
-
-        @media (width <= 768px) {
-            position: static;
-            inline-size: auto;
-            text-align: center;
-            top: auto;
-            right: auto;
-            margin-top: -3em;
-        }
-
-        & a {
-            text-decoration: none;
-        }
-
-        & .examples {
-            font-family: var(--thunder);
-            font-size: clamp(var(--h1), 12vw, var(--lg));
-            font-weight: 700;
-            transform: rotate(15deg);
-            letter-spacing: -0.025em;
-            color: var(--clr-success-500);
+        & .blog-title {
+            --clr-dark-500-fade: oklch(from var(--bg) 0.6 c h);
+            --clr-blue-500-fade: color-mix(
+                in oklch,
+                var(--darkest-blue) 99%,
+                transparent 1%
+            );
+            font-family: var(--ultra);
+            font-size: clamp(var(--h3), 5vw, var(--lg));
+            font-weight: 500;
+            letter-spacing: -0.0075em;
+            color: var(--clr-dark-500);
             text-shadow:
-                0 0 1px var(--clr-dark-500),
-                -2px -2px 0 var(--clr-dark-500),
-                2px -2px 0 var(--clr-dark-500),
-                -2px 2px 0 var(--clr-dark-500),
-                2px 2px 0 var(--clr-dark-500),
-                -2px 0 0 var(--clr-dark-500),
-                2px 0 0 var(--clr-dark-500),
-                0 -2px 0 var(--clr-dark-500),
-                0 2px 0 var(--clr-dark-500);
-            text-wrap: nowrap;
-            margin: 0;
+                0 0 1px var(--clr-light-500),
+                -3px -3px 0 var(--clr-dark-500-fade),
+                3px -3px 0 var(--clr-dark-500-fade),
+                -3px 3px 0 var(--clr-dark-500-fade),
+                3px 3px 0 var(--clr-dark-500-fade),
+                -3px 0 0 var(--clr-dark-500-fade),
+                3px 0 0 var(--clr-dark-500-fade),
+                0 -3px 0 var(--clr-dark-500-fade),
+                0 3px 0 var(--clr-dark-500-fade);
             padding: 0;
-            text-transform: uppercase;
-            transition: opacity 0.3s ease-in-out;
-            opacity: 0.85;
+            order: 0;
+        }
 
-            @media (width <= 768px) {
-                scale: 0.8;
-                margin: 1.5em 0 0.75em 0;
-                letter-spacing: 0;
+        & .examples-link {
+            order: 0;
+            block-size: fit-content;
+
+            &:active {
+                scale: var(--press-scale);
             }
 
-            &:hover {
-                opacity: 1;
+            & a {
+                text-decoration: none;
+            }
+
+            & .examples {
+                font-family: var(--thunder);
+                font-size: clamp(var(--h1), 12vw, var(--lg));
+                font-weight: 700;
+                transform: rotate(15deg);
+                letter-spacing: -0.025em;
+                color: var(--clr-success-500);
+                text-shadow:
+                    0 0 1px var(--clr-dark-500),
+                    -2px -2px 0 var(--clr-dark-500),
+                    2px -2px 0 var(--clr-dark-500),
+                    -2px 2px 0 var(--clr-dark-500),
+                    2px 2px 0 var(--clr-dark-500),
+                    -2px 0 0 var(--clr-dark-500),
+                    2px 0 0 var(--clr-dark-500),
+                    0 -2px 0 var(--clr-dark-500),
+                    0 2px 0 var(--clr-dark-500);
+                text-wrap: nowrap;
+                margin: 0;
+                padding: 0;
+                text-transform: uppercase;
+                transition: opacity 0.3s ease-in-out;
+                opacity: 0.85;
+
+                @media (width <= 768px) {
+                    scale: 0.8;
+                    /*margin: 1.5em 0 0.75em 0;*/
+                    letter-spacing: 0;
+                }
+
+                &:hover {
+                    opacity: 1;
+                }
+            }
+        }
+
+        & .pdf-link {
+            order: -1;
+            block-size: fit-content;
+
+            &:active {
+                scale: var(--press-scale);
+            }
+
+            & a {
+                text-decoration: none;
+            }
+
+            & .pdf {
+                font-family: var(--thunder);
+                font-size: clamp(var(--h1), 12vw, var(--lg));
+                font-weight: 700;
+                transform: rotate(-15deg);
+                letter-spacing: -0.025em;
+                color: var(--clr-success-500);
+                text-shadow:
+                    0 0 1px var(--clr-dark-500),
+                    -2px -2px 0 var(--clr-dark-500),
+                    2px -2px 0 var(--clr-dark-500),
+                    -2px 2px 0 var(--clr-dark-500),
+                    2px 2px 0 var(--clr-dark-500),
+                    -2px 0 0 var(--clr-dark-500),
+                    2px 0 0 var(--clr-dark-500),
+                    0 -2px 0 var(--clr-dark-500),
+                    0 2px 0 var(--clr-dark-500);
+                text-wrap: nowrap;
+                margin: 0;
+                padding: 0;
+                text-transform: uppercase;
+                transition: opacity 0.3s ease-in-out;
+                opacity: 0.85;
+
+                @media (width <= 768px) {
+                    scale: 0.8;
+                    /*margin: 1.5em 0 0.75em 0;*/
+                    letter-spacing: 0;
+                }
+
+                &:hover {
+                    opacity: 1;
+                }
             }
         }
     }

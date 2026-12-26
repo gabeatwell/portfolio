@@ -130,6 +130,7 @@
         --press-scale: 0.97;
         --learn-band: clamp(14rem, 38svh, 24rem);
         --learn-tuck: 3rem;
+        --nav-height: 6rem;
     }
 
     @media (prefers-reduced-motion: no-preference) {
