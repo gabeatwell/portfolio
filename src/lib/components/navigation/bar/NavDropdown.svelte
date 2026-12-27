@@ -286,24 +286,20 @@
     }
 
     .projects-grid {
-        display: grid;
-        gap: clamp(0.6rem, 1.2vw, 1rem);
+        --grid-gap: clamp(0.4rem, 0.75vw, 0.5rem);
 
-        grid-template-columns: repeat(auto-fit, minmax(min(140px, 100%), 1fr));
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: var(--grid-gap);
+
         min-inline-size: min(500px, 80vw);
         max-inline-size: 400px;
-
-        @media (width <= 768px) {
-            grid-template-columns: repeat(2, 1fr);
-        }
-        @media (width >= 768px) {
-            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-        }
 
         & .project-card {
             display: flex;
             flex-direction: column;
-            gap: 0.4rem;
+            flex: 0 1 calc(33.333% - var(--grid-gap) * 2 / 3);
             text-decoration: none;
             color: var(--fg);
             border-radius: calc(var(--radius) - 2px);
