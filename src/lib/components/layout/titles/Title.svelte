@@ -127,7 +127,10 @@
             padding-top: max(var(--nav-height, --title-space-default));
 
             @media (width <= 768px) {
-                padding-top: 1em;
+                padding-top: max(
+                    var(--nav-height) + 1rem,
+                    var(--title-space-default)
+                );
                 padding-bottom: 2rem;
             }
 
