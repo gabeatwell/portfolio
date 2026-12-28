@@ -211,13 +211,24 @@
         gap: 1rem;
 
         padding-inline: 1rem;
-        padding-block-start: calc(var(--nav-height) + 1rem);
+        padding-block-start: calc(var(--nav-height) + 7rem);
 
+        @media (width <= 1205px) {
+            padding-block-start: calc(var(--nav-height) + 8rem);
+        }
         @media (width <= 990px) {
             flex-direction: column;
             align-items: center;
             gap: 0;
             padding-inline: 0;
+            padding-block-end: 1rem;
+        }
+        @media (width <= 912px) {
+            padding-block-start: calc(var(--nav-height) + 9.5rem);
+        }
+        @media (width <= 768px) {
+            padding-block-start: calc(var(--nav-height) + 7.5rem);
+            padding-block-end: 2rem;
         }
 
         & .blog-title {

@@ -39,6 +39,7 @@
         flex-wrap: wrap;
         justify-content: center;
         gap: 0.2rem 0.1rem;
+        margin-bottom: 3rem;
 
         @media (width <= 500px) {
             gap: 0.1rem;
