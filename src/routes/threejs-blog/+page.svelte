@@ -211,10 +211,10 @@
         gap: 1rem;
 
         padding-inline: 1rem;
-        padding-block-start: calc(var(--nav-height) + 7rem);
+        padding-block-start: calc(var(--nav-height) + 3rem);
 
         @media (width <= 1205px) {
-            padding-block-start: calc(var(--nav-height) + 8rem);
+            padding-block-start: calc(var(--nav-height) + 3rem);
         }
         @media (width <= 990px) {
             flex-direction: column;
@@ -224,10 +224,10 @@
             padding-block-end: 1rem;
         }
         @media (width <= 912px) {
-            padding-block-start: calc(var(--nav-height) + 9.5rem);
+            padding-block-start: calc(var(--nav-height) + 2rem);
         }
         @media (width <= 768px) {
-            padding-block-start: calc(var(--nav-height) + 7.5rem);
+            padding-block-start: calc(var(--nav-height) + 1.2rem);
             padding-block-end: 2rem;
         }
 
