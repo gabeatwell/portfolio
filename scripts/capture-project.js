@@ -16,6 +16,11 @@
 //   --png              also keep the original PNG next to the webp
 //   --single           only emit <id>.webp (skip the 400w/800w variants)
 //   --out <dir>        output root (default "assets"); files go in <out>/<id>/
+//   --dark             capture in dark mode (prefers-color-scheme: dark)
+//   --ls <key=value>   seed localStorage before load (repeatable) — for sites
+//                      that only remember their theme in localStorage
+//   --click <sel>      click a selector after load, before the shot (repeatable)
+//                      e.g. --click '#themeToggle'
 
 import { chromium } from 'playwright-core';
 import sharp from 'sharp';
@@ -33,6 +38,9 @@ function parseArgs(argv) {
         png: false,
         single: false,
         out: 'static/projects',
+        dark: false,
+        ls: [],
+        click: [],
     };
     const positional = [];
     for (let i = 0; i < argv.length; i++) {
@@ -68,6 +76,16 @@ function parseArgs(argv) {
             case '--out':
                 opts.out = argv[++i];
                 break;
+            case '--dark':
+                opts.dark = true;
+                break;
+            case '--ls':
+                opts.ls.push(argv[++i]);
+                break;
+            case '--click':
+                opts.click.push(argv[++i]);
+                break;
+
             default:
                 positional.push(a);
         }
@@ -94,13 +112,28 @@ async function launch(channel) {
     }
 }
 
-async function capture(url, { width, height, full, settle, hide, channel }) {
+async function capture(
+    url,
+    { width, height, full, settle, hide, channel, dark, ls, click },
+) {
     const browser = await launch(channel);
     try {
         const context = await browser.newContext({
             viewport: { width, height },
             deviceScaleFactor: 2,
+            ...(dark ? { colorScheme: 'dark' } : {}),
         });
+        // Seed localStorage before any page script runs (needs no origin yet —
+        // init scripts execute per-document, after the origin is known).
+        if (ls.length) {
+            await context.addInitScript((entries) => {
+                for (const e of entries) {
+                    const i = e.indexOf('=');
+                    if (i > 0)
+                        localStorage.setItem(e.slice(0, i), e.slice(i + 1));
+                }
+            }, ls);
+        }
         const page = await context.newPage();
         await page.goto(url, {
             waitUntil: 'domcontentloaded',
@@ -111,6 +144,16 @@ async function capture(url, { width, height, full, settle, hide, channel }) {
             .waitForLoadState('networkidle', { timeout: 15_000 })
             .catch(() => {});
         if (settle) await page.waitForTimeout(settle);
+        for (const selector of click) {
+            await page
+                .locator(selector)
+                .first()
+                .click({ timeout: 3000 })
+                .catch((err) =>
+                    console.warn(`could not click ${selector}: ${err.message}`),
+                );
+        }
+        if (click.length) await page.waitForTimeout(300); // let the theme repaint
         for (const selector of hide) {
             await page
                 .addStyleTag({
