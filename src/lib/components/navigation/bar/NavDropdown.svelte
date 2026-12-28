@@ -215,7 +215,7 @@
         top: 100%;
         left: 0;
         margin-block-start: 0.5rem;
-        padding: 0.75rem;
+        padding: 1rem 0.35rem;
         background: var(--clr-black);
         border: 1px solid oklch(from var(--clr-black) 0.05 c h);
         border-radius: var(--radius);
@@ -233,7 +233,7 @@
         inline-size: max-content;
         max-inline-size: min(90vw, 820px);
         max-block-size: min(70vh, 560px);
-        overflow-y: auto;
+        overflow-y: hidden;
         overflow-x: hidden;
 
         @media (width <= 990px) {
@@ -290,7 +290,7 @@
 
         display: flex;
         flex-wrap: wrap;
-        justify-content: center;
+        justify-content: space-around;
         gap: var(--grid-gap);
 
         min-inline-size: min(500px, 80vw);
@@ -321,7 +321,7 @@
                 aspect-ratio: 5 / 4;
                 overflow: hidden;
                 border-radius: calc(var(--radius) - 2px);
-                max-inline-size: 7em;
+                max-inline-size: none;
                 background: color-mix(
                     in oklch,
                     var(--clr-light-500) 8%,
