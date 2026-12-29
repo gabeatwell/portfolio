@@ -227,7 +227,7 @@
             }
 
             & .wholeProject {
-                flex: 0 0 500px;
+                flex: 0 0 clamp(300px, 40svw, 570px);
                 max-inline-size: 100%;
                 display: flex;
                 flex-direction: column;
