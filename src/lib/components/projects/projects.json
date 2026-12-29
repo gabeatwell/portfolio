@@ -22,7 +22,7 @@
             "sizes": "(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 455px"
         },
         "index": 1,
-        "summary": "A watch brand I made up to get deeper into three.js. The hero drops a 3D watch into a real-time animated ocean, with bold type and a moody, dark palette. It was a fun excuse to play with water and lighting.",
+        "summary": "My playground for small front-end experiments.. Each one has a live preview you can resize between desktop, tablet and phone, so it’s the sandbox where ideas get tried before they show up in real projects.",
         "title": "playground",
         "dark": true,
         "url": "https://atwell-playground.vercel.app/"
