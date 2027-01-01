@@ -58,9 +58,7 @@
         {#each words as word, i (i)}
             <!-- svelte-ignore a11y_no_static_element_interactions -->
             <div
-                class="word"
-                class:active={word.active}
-                class:done={word.done}
+                class={['word', { active: word.active, done: word.done }]}
                 data-text={word.dataText}
                 onmouseenter={() => handleMouseEnter(i)}
                 onmouseleave={() => handleMouseLeave(i)}

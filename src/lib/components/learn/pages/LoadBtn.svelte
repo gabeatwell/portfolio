@@ -77,9 +77,7 @@
     target="_blank"
     rel="noopener noreferrer"
     aria-label="Visit {submit} (opens in new tab)"
-    class="loading-button"
-    class:sending={currentState === 'sending'}
-    class:done={currentState === 'done'}
+    class={['loading-button', { sending: currentState === 'sending', done: currentState === 'done' }]}
     aria-live="polite"
 >
     <span class="loading-text">{label}</span>

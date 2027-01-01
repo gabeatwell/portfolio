@@ -19,8 +19,7 @@
 
 <div class="slider-wrapper">
     <div
-        class="slider"
-        class:paused={isPaused}
+        class={['slider', { paused: isPaused }]}
         onmouseenter={() => (isPaused = true)}
         onmouseleave={() => (isPaused = false)}
         role="region"

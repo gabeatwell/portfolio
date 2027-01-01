@@ -23,7 +23,7 @@
 
 <div class="point point-0">
     <div class="content">
-        <h2 class="label" class:visible={loadingComplete}>What am I?</h2>
+        <h2 class={['label', { visible: loadingComplete }]}>What am I?</h2>
 
         <p class="text">A mechanical shark on a movie set for the moon.</p>
     </div>

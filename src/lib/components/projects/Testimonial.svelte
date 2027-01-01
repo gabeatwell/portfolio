@@ -23,8 +23,7 @@
 </script>
 
 <article
-    class="testimonial"
-    class:highlighted
+    class={['testimonial', { highlighted }]}
     style="--stagger-delay: {index * 1.25}s;"
 >
     <div class="quote-mark">"</div>

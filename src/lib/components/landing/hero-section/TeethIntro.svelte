@@ -69,7 +69,7 @@
     };
 </script>
 
-<div class="teeth-intro" class:clipped={!done}>
+<div class={['teeth-intro', { clipped: !done }]}>
     <div class="hero-stack">
         {@render children()}
     </div>

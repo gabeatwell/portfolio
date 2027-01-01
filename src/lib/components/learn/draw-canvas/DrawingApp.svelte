@@ -39,7 +39,7 @@
 <div id="toolbar">
     <button
         id="btn-pencil"
-        class:active={!drawState.isEraser}
+        class={{ active: !drawState.isEraser }}
         onclick={() => (drawState.isEraser = false)}
         aria-label="draw"
     >
@@ -53,7 +53,7 @@
 
     <button
         id="btn-eraser"
-        class:active={drawState.isEraser}
+        class={{ active: drawState.isEraser }}
         onclick={() => (drawState.isEraser = true)}
         aria-label="erase"
     >

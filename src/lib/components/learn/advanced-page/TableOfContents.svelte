@@ -9,8 +9,7 @@
 
 {#if sideBar && !breakpoints.isMobile}
     <button
-        class="toggle-button"
-        class:open={isOpen}
+        class={['toggle-button', { open: isOpen }]}
         onclick={() => (isOpen = !isOpen)}
         aria-label="toggle sidebar"
     >
@@ -26,7 +25,7 @@
         </svg>
     </button>
 
-    <aside class="side-bar" class:open={isOpen}>
+    <aside class={['side-bar', { open: isOpen }]}>
         <!-- desktop toc -->
         <article class="table-of-contents">
             <div class="css">

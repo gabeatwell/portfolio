@@ -26,7 +26,7 @@
     }: Props = $props();
 </script>
 
-<section class="project-card" class:no-border={!hasBorder}>
+<section class={['project-card', { 'no-border': !hasBorder }]}>
     <a
         href={url}
         target="_blank"

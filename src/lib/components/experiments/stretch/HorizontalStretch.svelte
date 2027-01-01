@@ -20,8 +20,7 @@
         {#each letters as letter, index}
             <!-- svelte-ignore a11y_no_static_element_interactions -->
             <span
-                class="letter-{index}"
-                class:active={index === randomIndex}
+                class={[['letter-', index].join(''), { active: index === randomIndex }]}
                 onmouseleave={refreshRandom}>{letter}</span
             >
         {:else}

@@ -100,7 +100,7 @@
         ></canvas>
 
         <!-- crosshair -->
-        <div class="crosshair" class:visible={isLocked}>
+        <div class={['crosshair', { visible: isLocked }]}>
             <div class="dot"></div>
             <div class="line top"></div>
             <div class="line bottom"></div>

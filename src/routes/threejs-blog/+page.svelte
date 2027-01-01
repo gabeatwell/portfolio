@@ -44,7 +44,7 @@
                 </a>
             {/if}
 
-            <div class="title-wrapper" class:no-subtitle={!post.subtitle}>
+            <div class={['title-wrapper', { 'no-subtitle': !post.subtitle }]}>
                 <p class="post-index">{index + 1}</p>
                 <h2 class="title">
                     <a class="title-link" href="/threejs-blog/{post.id}"

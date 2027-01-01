@@ -114,9 +114,7 @@
 
 <div
     bind:this={rootEl}
-    class="skeleton-morph {className}"
-    class:is-loading={loading}
-    class:is-measured={measured}
+    class={[['skeleton-morph ', className].join(''), { 'is-loading': loading, 'is-measured': measured }]}
     {id}
 >
     <!-- content -->

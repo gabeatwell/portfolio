@@ -79,9 +79,8 @@
         <section>
             <div class="bento-grid">
                 <div
-                    class="bento-item"
+                    class={['bento-item', { expanded: opened === 'contact' }]}
                     data-position-left
-                    class:expanded={opened === 'contact'}
                     style:view-transition-name={active === 'contact'
                         ? 'bento-dive'
                         : undefined}
@@ -109,7 +108,7 @@
                     </button>
 
                     {#if opened === 'contact'}
-                        <div class="bento-menu" class:quiet={animating}>
+                        <div class={['bento-menu', { quiet: animating }]}>
                             <p>
                                 Open to freelance work, collaborations and
                                 interesting conversations about the web.
@@ -146,9 +145,8 @@
                 </div>
 
                 <div
-                    class="bento-item"
+                    class={['bento-item', { expanded: opened === 'learn' }]}
                     data-position-right
-                    class:expanded={opened === 'learn'}
                     style:view-transition-name={active === 'learn'
                         ? 'bento-dive'
                         : undefined}
@@ -180,7 +178,7 @@
                     </div>
 
                     {#if opened === 'learn'}
-                        <div class="bento-menu" class:quiet={animating}>
+                        <div class={['bento-menu', { quiet: animating }]}>
                             <p>
                                 Written breakdowns of the techniques behind
                                 every experiment on this site — GSAP, Three.js,
@@ -216,9 +214,8 @@
                 </div>
 
                 <div
-                    class="bento-item"
+                    class={['bento-item', { expanded: opened === 'projects' }]}
                     data-position-left
-                    class:expanded={opened === 'projects'}
                     style:view-transition-name={active === 'projects'
                         ? 'bento-dive'
                         : undefined}
@@ -245,7 +242,7 @@
                     </button>
 
                     {#if opened === 'projects'}
-                        <div class="bento-menu" class:quiet={animating}>
+                        <div class={['bento-menu', { quiet: animating }]}>
                             <p>
                                 Shipped work and in-progress experiments, each
                                 with a write-up of how it was built.

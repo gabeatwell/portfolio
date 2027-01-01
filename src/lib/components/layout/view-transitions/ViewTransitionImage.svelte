@@ -33,13 +33,13 @@
     }
 </script>
 
-<section class:expanded class:hidden={!ready}>
+<section class={{ expanded, hidden: !ready }}>
     <button type="button" onclick={toggleExpand} class="img-button">
         <img
             src={src}
             alt={alt}
             style="view-transition-name: {transitionName};"
-            class:svg={isSVG}
+            class={{ svg: isSVG }}
             loading="lazy"
         />
     </button>

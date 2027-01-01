@@ -93,10 +93,7 @@
         {width}
         height={computedHeight}
         style={inlineStyles}
-        class={className}
-        class:border
-        class:hidden={imageError}
-        class:has-width={!!width}
+        class={[className, { border, hidden: imageError, 'has-width': !!width }]}
         loading="lazy"
         {@attach applyViewTransitionClass}
         onerror={() => {

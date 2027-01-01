@@ -17,7 +17,7 @@
     {#each projects as project}
         <a href={project.url} class="project-card">
             <img
-                class:contain={project.fit === 'contain'}
+                class={{ contain: project.fit === 'contain' }}
                 src={project.img.src}
                 srcset={project.img.srcset}
                 sizes={project.img.sizes}

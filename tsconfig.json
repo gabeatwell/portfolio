@@ -10,5 +10,11 @@
         "lib": ["DOM", "DOM.Iterable", "ES2022"]
     },
     "include": ["src"],
-    "exclude": ["src/service-worker.ts", "src/service-worker"]
+    "exclude": ["src/service-worker.ts", "src/service-worker"],
+    "contentMappers": [
+        {
+            "package": "@sveltejs/ts-content-mapper",
+            "include": ["src/**/*"]
+        }
+    ]
 }

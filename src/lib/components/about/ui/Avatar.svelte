@@ -18,7 +18,7 @@
     }: Props = $props();
 </script>
 
-<section class="avatar" class:center style="transform: scale({scale});">
+<section class={['avatar', { center }]} style="transform: scale({scale});">
     <img {src} {alt} loading="lazy" style="border-radius: {radius};" />
 
     {#if name}

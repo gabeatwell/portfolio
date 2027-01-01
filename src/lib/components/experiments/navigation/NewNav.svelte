@@ -16,8 +16,7 @@
         <svg
             xmlns="http://www.w3.org/2000/svg"
             viewBox="0 0 640 640"
-            class="icon close-icon"
-            class:visible={isOpen}
+            class={['icon close-icon', { visible: isOpen }]}
         >
             <title>Close</title>
             <line
@@ -43,8 +42,7 @@
         <svg
             xmlns="http://www.w3.org/2000/svg"
             viewBox="0 0 640 640"
-            class="icon menu-icon"
-            class:visible={!isOpen}
+            class={['icon menu-icon', { visible: !isOpen }]}
         >
             <title>Menu</title>
             <path

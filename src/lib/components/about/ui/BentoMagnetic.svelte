@@ -38,7 +38,7 @@
     );
 </script>
 
-<ul class="bento" class:solo={items.length === 1}>
+<ul class={['bento', { solo: items.length === 1 }]}>
     {#each items as item}
         <li>
             <article>

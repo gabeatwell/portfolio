@@ -19,14 +19,11 @@
     <HeroTitle />
 
     <div
-        class="content-wrapper"
-        class:show={heroContentState.showContent}
+        class={['content-wrapper', { show: heroContentState.showContent }]}
         aria-live="polite"
     >
         <p
-            class="summary indent"
-            class:tunnel={isTunnel}
-            class:ribbon={isRibbon}
+            class={['summary indent', { tunnel: isTunnel, ribbon: isRibbon }]}
         >
             I am a design engineer who loves to create beautiful and functional
             websites. This website showcases my skills with some projects that I
@@ -57,9 +54,7 @@
                     <dd class="stat-number" aria-label="100% custom">
                         <span class="stat-value">100%</span>
                         <span
-                            class="stat-label"
-                            class:tunnel={isTunnel}
-                            class:ribbon={isRibbon}
+                            class={['stat-label', { tunnel: isTunnel, ribbon: isRibbon }]}
                         >
                             Custom
                         </span>
@@ -71,9 +66,7 @@
                     <dd class="stat-number" aria-label="Fast">
                         <span class="stat-value">Fast</span>
                         <span
-                            class="stat-label"
-                            class:tunnel={isTunnel}
-                            class:ribbon={isRibbon}
+                            class={['stat-label', { tunnel: isTunnel, ribbon: isRibbon }]}
                         >
                             Delivery
                         </span>
@@ -85,9 +78,7 @@
                     <dd class="stat-number" aria-label="Fully responsive">
                         <span class="stat-value">Fully</span>
                         <span
-                            class="stat-label"
-                            class:tunnel={isTunnel}
-                            class:ribbon={isRibbon}
+                            class={['stat-label', { tunnel: isTunnel, ribbon: isRibbon }]}
                         >
                             Responsive
                         </span>

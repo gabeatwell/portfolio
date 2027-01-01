@@ -21,7 +21,7 @@
     }
 </script>
 
-<label class="hamburger" class:open>
+<label class={['hamburger', { open }]}>
     <input
         type="checkbox"
         id="nav-toggle"

@@ -85,7 +85,7 @@
 
     <section class="projects-wrapper">
         {#each projects as project (project.index)}
-            {@const t = getTestimonialForProject(project.index)}
+            {const t = $derived(getTestimonialForProject(project.index))}
 
             <div class="wholeProject" {@attach fadeInProject(project.index)}>
                 <Project {...project} hasBorder={false} />

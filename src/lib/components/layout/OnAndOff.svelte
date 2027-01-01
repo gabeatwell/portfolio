@@ -23,16 +23,14 @@
     }
 </script>
 
-<div class="toggle-wrapper" class:disabled>
+<div class={['toggle-wrapper', { disabled }]}>
     {#if label}
-        <label for="toggle" class:checked>{label}</label>
+        <label for="toggle" class={{ checked }}>{label}</label>
     {/if}
 
     <button
         id="toggle"
-        class="toggle-switch {size}"
-        class:checked
-        class:disabled
+        class={[['toggle-switch ', size].join(''), { checked, disabled }]}
         {disabled}
         onclick={handleToggle}
         aria-pressed={checked}

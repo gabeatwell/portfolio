@@ -81,7 +81,7 @@
     {@html sanitizeHtml}
 </article>
 
-<section class="topics" class:mounted>
+<section class={['topics', { mounted }]}>
     <div class="css" {@attach copyButton} {@attach animateCodeParagraphs}>
         <div class="tech-stack-logo">
             <div class="aside-links">

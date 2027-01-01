@@ -26,8 +26,7 @@
     <div class="card-container">
         <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
         <section
-            class="flip-card"
-            class:flipped={isFlipped}
+            class={['flip-card', { flipped: isFlipped }]}
             onclick={toggleFlip}
             onkeydown={handleKeydown}
             aria-label="Flip card to see alternate view"

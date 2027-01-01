@@ -33,7 +33,7 @@
 
 {#if items && items.length > 0}
     {#each items as item, index}
-        <div class="details-custom" class:animate-in={animate}>
+        <div class={['details-custom', { 'animate-in': animate }]}>
             <button
                 class="summary-custom"
                 onclick={() => detailsAccordion.toggle(index)}
@@ -44,8 +44,7 @@
                 <span class="summary-text"><b>{item.summary}</b></span>
 
                 <span
-                    class="arrow"
-                    class:rotated={detailsAccordion.openStates[index]}
+                    class={['arrow', { rotated: detailsAccordion.openStates[index] }]}
                 >
                     <svg
                         xmlns="http://www.w3.org/2000/svg"
@@ -61,8 +60,7 @@
 
             <div
                 id="content-{index}"
-                class="text indent"
-                class:open={detailsAccordion.openStates[index]}
+                class={['text indent', { open: detailsAccordion.openStates[index] }]}
                 style="padding-top: 1rem;"
             >
                 {@html sanitize(item.content)}

@@ -41,8 +41,7 @@
             </h2>
 
             <p
-                class="hero-text"
-                class:masked={maskActive}
+                class={['hero-text', { masked: maskActive }]}
                 bind:this={heroText}
                 onscroll={handleTextScroll}
             >

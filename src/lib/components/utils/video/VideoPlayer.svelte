@@ -83,7 +83,7 @@
 
         <!-- seek bar -->
         {#if duration > 0}
-            <div class="seek-bar" class:no-controls={noControls}>
+            <div class={['seek-bar', { 'no-controls': noControls }]}>
                 <input
                     type="range"
                     min="0"
@@ -96,7 +96,7 @@
             </div>
         {/if}
 
-        <div class="controls" class:no-controls={noControls}>
+        <div class={['controls', { 'no-controls': noControls }]}>
             <button
                 type="button"
                 class="control-btn"

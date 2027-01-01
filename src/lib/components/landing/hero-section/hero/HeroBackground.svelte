@@ -69,12 +69,12 @@
         <div class="shape big-circle" aria-hidden="true"></div>
     {:else if selectedBg === 1}
         {#await Tunnel() then module}
-            {@const Comp = module.default}
+            {const Comp = $derived(module.default)}
             <Comp />
         {/await}
     {:else if selectedBg === 2}
         {#await Ribbon() then module}
-            {@const Comp = module.default}
+            {const Comp = $derived(module.default)}
             <Comp />
         {/await}
     {/if}
